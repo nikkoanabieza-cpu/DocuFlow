@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090f20">
+<title>DocuFlow — Your School Documents, Simplified</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#080e1d;--surface:#101a30;--surface2:#14213b;--surface3:#1a2a49;--line:rgba(178,198,255,.12);--text:#f4f7ff;--muted:#8d9bb8;--blue:#6487ff;--cyan:#63d8ed;--green:#48d5a0;--amber:#f5bd65;--red:#ff7187;--radius:18px;--shadow:0 22px 70px #02061180}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px 'DM Sans',sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.hidden{display:none!important}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 0%,#243f8055,transparent 38%),radial-gradient(ellipse at 100% 80%,#12485a35,transparent 32%);z-index:-1}
+.intro{position:fixed;inset:0;z-index:200;pointer-events:none;background:#080e1d;display:grid;place-content:center;text-align:center;animation:introOut .65s 2.3s forwards}.logo-mark{width:62px;height:62px;margin:auto auto 16px;filter:drop-shadow(0 8px 20px #5279ff55)}.intro h1{font:800 30px Manrope;letter-spacing:-1.4px;margin:0}.intro h1 span{color:var(--cyan)}.intro p{color:#8192b6;font-size:11px;letter-spacing:2px;margin:9px 0 0}.intro-bar{width:130px;height:3px;background:#243451;border-radius:9px;margin:24px auto 0;overflow:hidden}.intro-bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));animation:bar 1.35s ease forwards}
+.app{opacity:0;animation:appIn .65s 3s forwards}.auth{min-height:100vh;display:grid;grid-template-columns:1.04fr .96fr}.hero{padding:42px clamp(30px,7vw,110px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border-right:1px solid var(--line)}.hero:after{content:"";position:absolute;width:500px;height:500px;border:1px solid #8daaff18;border-radius:50%;right:-230px;top:18%;box-shadow:0 0 0 65px #8daaff08,0 0 0 130px #8daaff05}.brand{display:flex;align-items:center;gap:12px;font:800 17px Manrope;letter-spacing:-.5px}.brand small{display:block;color:#8291b0;font:600 8px 'DM Sans';letter-spacing:2px;margin-top:3px}.brand svg{width:40px;height:40px}.hero-copy{position:relative;z-index:1;max-width:520px;margin:50px 0}.eyebrow{font-size:9px;letter-spacing:2.2px;color:var(--cyan);font-weight:700}.hero h2{font:800 clamp(38px,5vw,64px)/1.08 Manrope;letter-spacing:-3px;margin:22px 0}.hero h2 em{font-style:normal;background:linear-gradient(100deg,#89a5ff,var(--cyan));background-clip:text;color:transparent}.hero-copy p{color:#9aa9c6;line-height:1.9;max-width:390px;font-size:14px}.hero-foot{color:#637493;font-size:10px;letter-spacing:.4px;position:relative;z-index:1}.hero-foot span{color:#a6b9e8}.auth-side{display:flex;align-items:center;justify-content:center;padding:34px}.auth-card{width:min(100%,410px);padding:35px;background:linear-gradient(145deg,#14213bdf,#0e172beF);border:1px solid #9bb4ff20;border-radius:24px;box-shadow:var(--shadow);backdrop-filter:blur(16px);animation:cardIn .75s both}.mobile-brand{display:none}.auth-card .eyebrow{color:#9aafff}.auth-card h3{font:800 27px Manrope;letter-spacing:-1px;margin:12px 0 6px}.sub{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 26px}.field{display:grid;gap:8px;margin:15px 0;color:#c5cfe3;font-size:11px;font-weight:600}.field input,.field select,.field textarea,.control{width:100%;border:1px solid #7185ae30;background:#091326;color:#f5f7ff;border-radius:11px;padding:13px 14px;font-size:12px;transition:.25s}.field input::placeholder,.field textarea::placeholder{color:#637493}.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:#7f9cff;box-shadow:0 0 0 4px #6487ff19}.password{position:relative}.password input{padding-right:60px}.show-pass{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:none;color:#8fa6ec;font-size:10px}.form-line{display:flex;align-items:center;justify-content:space-between;margin:8px 0 18px;color:#8190ac;font-size:10px}.form-line label{display:flex;align-items:center;gap:7px}.form-line input{accent-color:var(--blue)}.link{border:0;background:none;color:#9db3ff;font-size:10px;font-weight:700}.btn{border:1px solid transparent;border-radius:11px;padding:13px 16px;font-weight:700;font-size:11px;transition:transform .22s,box-shadow .22s,background .22s,border-color .22s}.btn:hover{transform:translateY(-2px)}.primary{width:100%;color:white;background:linear-gradient(110deg,#5275f5,#577fff 55%,#4dbdd7);box-shadow:0 9px 25px #456cf53b}.primary:hover{box-shadow:0 13px 30px #456cf566}.btn .arrow{float:right;font-size:16px;line-height:11px}.auth-bottom{text-align:center;color:#7e8eac;font-size:10px;margin:20px 0}.auth-bottom button{color:#a8bbff;border:0;background:none;font-weight:700}.divider{display:flex;align-items:center;gap:12px;color:#657493;font-size:9px;margin:18px 0}.divider:before,.divider:after{content:"";height:1px;background:#8297c01c;flex:1}.admin-link{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #8ba5e524;background:#ffffff05;border-radius:12px;color:#e1e8f8;text-align:left;transition:.2s}.admin-link:hover{background:#6487ff12;border-color:#8ba5e55c}.admin-symbol{width:32px;height:32px;border-radius:9px;background:#6487ff20;color:#a9bcff;display:grid;place-items:center}.admin-link b,.admin-link small{display:block}.admin-link b{font-size:10px}.admin-link small{font-size:9px;color:#7e8eac;margin-top:3px}.admin-link strong{margin-left:auto;color:#8fa8ff}.disclaimer{text-align:center;color:#5e6e8b;font-size:9px;margin:17px 0 0}
+.auth-role-switch{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 2px;padding-top:14px;border-top:1px solid #8297c01c;color:#7182a1;font-size:10px}.auth-role-switch button{border:1px solid #8ba5e52b;background:#ffffff06;color:#b9c8e7;border-radius:8px;padding:7px 11px;font-size:10px;font-weight:700}.auth-role-switch button.active{background:#6487ff20;border-color:#7895ff75;color:#dce6ff}.auth-role-switch button.admin-choice{font-size:9px;padding:6px 9px;color:#91a5d1}.auth-role-switch button:hover{border-color:#8ba5e58a;color:white}.admin-access-bottom{display:flex;flex-direction:column;align-items:center;gap:4px;margin:13px 0 0}.admin-access-bottom button{border:0;background:none;color:#a9b9df;font-size:10px;font-weight:700;padding:5px 10px}.admin-access-bottom button:hover{color:#e5edff}.admin-access-bottom button span{margin-left:5px;color:#8fa8ff}.admin-access-bottom small{font-size:9px;color:#7182a1}.auth-role-switch{border-top:0;padding-top:8px;margin:16px 0 0}
+.portal{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{position:sticky;top:0;height:100vh;background:#0c1528eF;border-right:1px solid var(--line);padding:25px 16px 16px;display:flex;flex-direction:column;z-index:5;backdrop-filter:blur(20px)}.sidebar .brand{padding:0 9px 35px}.sidebar .brand svg{width:36px;height:36px}.nav-caption{color:#607293;font-size:9px;letter-spacing:1.8px;font-weight:700;padding:0 11px 12px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#91a1bf;padding:12px;border-radius:10px;text-align:left;display:flex;align-items:center;gap:12px;font-size:11px;transition:.22s}.nav button:hover{background:#ffffff09;color:white;transform:translateX(2px)}.nav button.active{background:linear-gradient(100deg,#456cf54a,#456cf51a);color:#dce6ff;box-shadow:inset 2px 0 #7391ff}.nav-ico{width:18px;text-align:center;color:#9bb0e9;font-size:14px}.side-bottom{margin-top:auto}.tip{padding:14px;border:1px solid #7895d51b;background:linear-gradient(135deg,#172849,#111e37);border-radius:13px;margin-bottom:14px}.tip b{font-size:10px}.tip p{font-size:9px;line-height:1.6;color:#8799b9;margin:6px 0 0}.user-row{display:flex;align-items:center;gap:9px;padding:13px 5px;border-top:1px solid var(--line)}.avatar{width:31px;height:31px;border-radius:50%;background:linear-gradient(135deg,#8ba7ff,#52c9d8);display:grid;place-items:center;color:#0a1630;font-weight:800;font-size:10px}.user-row b,.user-row small{display:block}.user-row b{font-size:10px}.user-row small{font-size:9px;color:#7f90af;margin-top:3px}.logout{border:0;background:none;color:#8c9bb8;padding:10px 6px;font-size:10px}.logout:hover{color:#ff9cab}.main{min-width:0}.topbar{height:67px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:#0a1325c9;backdrop-filter:blur(18px);position:sticky;top:0;z-index:4}.crumb{color:#7788a8;font-size:10px}.crumb b{color:#dce5f7;font-weight:600}.top-right{display:flex;align-items:center;gap:15px;color:#8493b0;font-size:10px}.top-right .avatar{width:29px;height:29px}.mobile-menu{display:none;background:#1b2a48;color:white;border:1px solid var(--line);border-radius:8px;padding:8px}.page{padding:32px clamp(18px,3.5vw,48px);max-width:1500px;margin:auto;animation:pageIn .45s both}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:24px}.kicker{color:#8094bc;font-size:9px;letter-spacing:1.8px;font-weight:700}.page-head h1{font:800 25px Manrope;letter-spacing:-1px;margin:8px 0 5px}.page-head p{color:#8796b2;font-size:11px;margin:0;line-height:1.6}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}.stat{border:1px solid var(--line);border-radius:15px;padding:17px;background:linear-gradient(145deg,#152440d9,#101a30d9);position:relative;overflow:hidden;transition:.25s}.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-45px;bottom:-50px;background:#6487ff13}.stat:hover{transform:translateY(-4px);border-color:#8ba6ff45;box-shadow:0 14px 30px #02061155}.stat-label{font-size:10px;color:#92a1bd;display:flex;align-items:center;justify-content:space-between}.stat-icon{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#6487ff1e;color:#a8bbff}.stat strong{font:800 27px Manrope;display:block;margin:13px 0 3px}.stat small{font-size:9px;color:#6f81a3}.panel{background:linear-gradient(145deg,#121f37,#0f192d);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}.panel-head{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.panel-head h3{font:700 12px Manrope;margin:0}.panel-head p{font-size:9px;color:#7788a8;margin:4px 0 0}.panel-body{padding:17px 18px}.grid-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr);gap:15px}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th{text-align:left;color:#7082a3;font-size:8px;letter-spacing:1px;padding:12px 15px;border-bottom:1px solid var(--line)}td{padding:13px 15px;border-bottom:1px solid #9bb4ff0d;color:#afbdd5;font-size:10px}tbody tr:last-child td{border-bottom:0}.ref{color:#c9d7f4;font-weight:700}.pill{display:inline-flex;padding:5px 8px;border-radius:30px;font-size:8px;font-weight:700;letter-spacing:.2px}.pending{background:#f5bd6519;color:#f5c778}.processing{background:#6487ff20;color:#9db2ff}.completed{background:#48d5a019;color:#67dfb1}.rejected{background:#ff718719;color:#ff8ea0}.action-link{border:0;background:none;color:#9db3ff;font-size:9px;font-weight:700}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick{border:1px solid #8daaff20;background:#ffffff05;border-radius:12px;padding:13px;text-align:left;color:#e7edfb;transition:.2s}.quick:hover{background:#6487ff12;border-color:#8daaff55;transform:translateY(-2px)}.quick span{display:block;font-size:17px;margin-bottom:10px;color:#9db3ff}.quick b{font-size:10px}.quick small{display:block;color:#7e90b0;font-size:9px;margin-top:4px}.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.doc-card{border:1px solid var(--line);border-radius:14px;padding:17px;background:linear-gradient(145deg,#152440,#101a30);transition:.25s}.doc-card:hover{transform:translateY(-4px);border-color:#829cff55;box-shadow:0 14px 30px #02061155}.doc-icon{width:36px;height:36px;border-radius:11px;background:#6487ff1b;color:#a9bcff;display:grid;place-items:center;font-size:16px;margin-bottom:13px}.doc-card h3{font:700 12px Manrope;margin:0 0 6px}.doc-card p{color:#8192b1;font-size:9px;line-height:1.6;min-height:29px}.doc-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.doc-meta small{color:#7183a5;font-size:8px}.outline{background:transparent;border:1px solid #7895ff5c;color:#b7c7ff;padding:8px 10px;border-radius:8px;font-size:9px;font-weight:700}.outline:hover{background:#6487ff1a}.request-form{max-width:760px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.form-grid .full{grid-column:1/-1}.field textarea{min-height:90px;resize:vertical}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:10px}.secondary{background:#ffffff0a;border:1px solid var(--line);color:#b4c2dc}.filter-row{display:flex;gap:9px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.filter-row input,.filter-row select{background:#101c32;border:1px solid var(--line);color:#cbd6ec;border-radius:9px;padding:10px 12px;font-size:10px}.empty{text-align:center;padding:35px;color:#8091b1;font-size:11px}.profile-box{display:grid;grid-template-columns:230px 1fr;gap:15px}.profile-summary{text-align:center;padding:25px}.profile-summary .avatar{width:62px;height:62px;margin:0 auto 12px;font-size:18px}.profile-summary h3{font:700 14px Manrope;margin:0 0 5px}.profile-summary p{font-size:10px;color:#8394b3}.page-footer{margin-top:auto;padding-top:28px;display:flex;justify-content:space-between;color:#5e6e8b;font-size:9px}.page-footer span:last-child{color:#7182a2}
+.modal-bg{position:fixed;inset:0;background:#020611b8;backdrop-filter:blur(8px);z-index:30;display:grid;place-items:center;padding:20px;animation:fade .2s}.modal{width:min(100%,390px);background:#14213a;border:1px solid #9bb4ff2c;border-radius:18px;padding:25px;box-shadow:var(--shadow);animation:modalIn .3s}.modal-symbol{width:42px;height:42px;border-radius:13px;background:#6487ff20;color:#a9bcff;display:grid;place-items:center;font-size:18px;margin-bottom:15px}.modal h3{font:800 17px Manrope;margin:0 0 7px}.modal p{color:#8b9ab7;font-size:11px;line-height:1.7;white-space:pre-wrap}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.toast-wrap{position:fixed;right:20px;bottom:20px;z-index:40;display:grid;gap:9px}.toast{padding:13px 16px;background:#1b2c49;border:1px solid #91aaff38;border-radius:11px;color:#eaf0ff;box-shadow:var(--shadow);font-size:11px;animation:toastIn .3s}.toast.good{border-color:#48d5a055}.toast.bad{border-color:#ff718755}
+@keyframes logoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.025)}}@keyframes logoGlow{0%,100%{filter:drop-shadow(0 12px 26px #0009)}50%{filter:drop-shadow(0 12px 38px #168bff88)}}@keyframes bar{to{width:100%}}@keyframes introOut{to{opacity:0;visibility:hidden;transform:scale(1.025)}}@keyframes appIn{to{opacity:1}}@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}@keyframes pageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes toastIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media(max-width:950px){.auth{grid-template-columns:.85fr 1.15fr}.hero{padding:35px}.hero h2{font-size:45px}.portal{grid-template-columns:220px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.catalog-grid{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}}
+@media(max-width:680px){.auth{display:block;min-height:100vh}.hero{display:none}.auth-side{min-height:100vh;padding:22px 16px;align-items:center}.auth-card{padding:25px 21px;border-radius:20px}.mobile-brand{display:flex;margin-bottom:35px}.auth-card h3{font-size:25px}.portal{display:block}.sidebar{position:fixed;left:0;top:0;bottom:0;width:270px;height:100dvh;transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:20px 0 50px #0008}.sidebar.open{transform:translateX(0)}.mobile-menu{display:block}.topbar{height:58px;padding:0 15px;gap:12px}.crumb{margin-right:auto}.top-right{gap:9px}.top-right .date{display:none}.page{padding:24px 14px}.page-head{align-items:flex-start;flex-direction:column;margin-bottom:19px}.page-head h1{font-size:23px}.stats{gap:9px}.stat{padding:13px;min-height:105px}.stat strong{font-size:23px}.grid-main{grid-template-columns:1fr}.catalog-grid{grid-template-columns:1fr 1fr;gap:9px}.doc-card{padding:13px}.doc-card p{min-height:42px}.panel-head{padding:14px}.panel-body{padding:13px}.profile-box{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.page-footer{font-size:8px;gap:10px;flex-wrap:wrap}.table-wrap table{min-width:650px}}
+@media(max-width:390px){.catalog-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.auth-card{padding:22px 17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.brand-logo{display:block;width:min(245px,70%);margin:0 auto 22px}.brand-logo img{width:100%;height:auto;display:block}
+.approved-logo{display:block;width:min(280px,76%);height:auto;margin:0 0 22px;filter:drop-shadow(0 16px 34px #0008);border-radius:14px}
+.nav button:active,.btn:active,.quick:active,.doc-card:active{transform:scale(.985)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.modal-bg{z-index:100}.toast-wrap{pointer-events:none}.toast{pointer-events:auto}
+@media(max-width:680px){.brand-logo{width:min(210px,75%);margin-bottom:15px}.approved-logo{width:min(230px,78%);margin:0 auto 18px}.hero{display:none}}
+
+
+/* Official generated DocuFlow logo — applied consistently throughout the interface */
+
+
+.brand{gap:0}
+
+.brand:not(.brand-logo){min-width:0}
+.sidebar 
+.mobile-brand 
+.hero 
+
+@media(max-width:680px){
+ 
+ .mobile-brand 
+}
+
+
+.message-list{display:grid;gap:10px}
+.message-card{border:1px solid var(--line);background:#ffffff05;border-radius:12px;padding:14px}
+.message-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px}
+.message-top b{font-size:11px;color:#e3ebfc}.message-top small{font-size:9px;color:#7789aa}
+.message-card p{font-size:11px;line-height:1.7;color:#b7c5dd;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.message-reply{margin-top:10px;padding:10px 12px;border-left:2px solid var(--cyan);background:#63d8ed0a;border-radius:0 8px 8px 0}
+.message-reply b{font-size:9px;color:var(--cyan);display:block;margin-bottom:5px}
+.message-form{display:grid;gap:10px}.message-form textarea{min-height:100px;resize:vertical}
+.message-empty{padding:25px;text-align:center;color:#8293b3;font-size:11px}
+@media(max-width:680px){.table-scroll{overflow-x:auto}.table-scroll table{min-width:640px}.message-top{align-items:flex-start;flex-direction:column}}
+
+
+/* Cinematic one-time intro: original vector logo, no raster logo images */
+.intro{background:radial-gradient(ellipse at 50% 48%,#172c56 0%,#0b1428 43%,#050914 100%);overflow:hidden}
+.intro:before,.intro:after{content:"";position:absolute;pointer-events:none;inset:auto;width:90vw;height:1px;left:-100%;top:50%;background:linear-gradient(90deg,transparent,#3e9fff,#c5faff,transparent);filter:drop-shadow(0 0 9px #46cfff);animation:cinemaSweep 1.35s .2s ease-out forwards}
+.intro:after{top:calc(50% + 70px);animation-delay:.55s;opacity:.55}
+.intro-logo-svg{position:relative;z-index:1;width:min(560px,88vw);height:auto;overflow:visible;opacity:0;transform:scale(.78) translateY(16px);animation:logoMaterialize 1.05s .35s cubic-bezier(.16,.84,.24,1) forwards}
+.df-outline,.df-page,.df-orbit{stroke-dasharray:700;stroke-dashoffset:700;animation:drawLogo 1.15s .45s ease forwards}
+.df-page{animation-delay:.62s}.df-orbit{animation-delay:.82s}
+.df-wordmark{opacity:0;transform:translateY(12px);animation:wordReveal .8s 1.2s ease forwards}
+.intro p{position:relative;z-index:2;color:#b7c9e9;letter-spacing:3px;font-size:10px;opacity:0;animation:wordReveal .7s 1.55s ease forwards}
+.intro-bar{opacity:0;animation:wordReveal .4s 1.65s forwards}
+.intro-bar i{background:linear-gradient(90deg,#537dff,#63eaff)}
+.brand{gap:9px}.brand-symbol{width:34px;height:34px;flex:0 0 34px;filter:drop-shadow(0 3px 9px #3c8cff55)}
+.brand span{font:800 16px Manrope;letter-spacing:-.5px;color:#f4f7ff}
+.brand small{display:block!important;color:#8194b8;font:600 7px 'DM Sans';letter-spacing:1.6px;margin-top:3px}
+.mobile-brand .brand-symbol{width:37px;height:37px}
+@keyframes logoMaterialize{0%{opacity:0;filter:blur(10px) brightness(2);transform:scale(.78) translateY(16px)}65%{opacity:1;filter:blur(0) brightness(1.5);transform:scale(1.035) translateY(-2px)}100%{opacity:1;filter:blur(0) brightness(1);transform:scale(1) translateY(0)}}
+@keyframes drawLogo{to{stroke-dashoffset:0}}
+@keyframes wordReveal{to{opacity:1;transform:translateY(0)}}
+@keyframes cinemaSweep{0%{left:-100%;opacity:0}20%{opacity:1}100%{left:110%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.intro-logo-svg,.df-outline,.df-page,.df-orbit,.df-wordmark,.intro p,.intro-bar,.intro:before,.intro:after{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}
+@media(max-width:680px){.intro-logo-svg{width:min(520px,94vw)}}
+
+
+#dfRequestThreadModal{z-index:9999;align-items:center;justify-content:center;padding:18px}
+#dfRequestThreadModal:not(.hidden){display:flex}
+#dfRequestThreadModal .modal{background:#101b32;border:1px solid #2c3d60;border-radius:20px;padding:22px;box-shadow:0 28px 90px #000a}
+#dfRequestThreadModal textarea{min-height:90px}
+#dfRequestThreadModal .message-reply p{white-space:pre-wrap;overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+<div class="intro" id="intro">
+<svg class="intro-logo-svg" viewBox="0 0 620 230" role="img" aria-label="DocuFlow">
+ <defs>
+  <linearGradient id="dfMetal" x1="70" y1="10" x2="230" y2="180" gradientUnits="userSpaceOnUse"><stop stop-color="#F7FBFF"/><stop offset=".42" stop-color="#9DBAFF"/><stop offset="1" stop-color="#4775F5"/></linearGradient>
+  <linearGradient id="dfCyan" x1="120" y1="0" x2="250" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#A6FFFF"/><stop offset=".5" stop-color="#39CFFF"/><stop offset="1" stop-color="#356BFF"/></linearGradient>
+  <linearGradient id="dfText" x1="280" y1="130" x2="570" y2="180" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#BBD1FF"/><stop offset="1" stop-color="#56DFFF"/></linearGradient>
+  <filter id="dfGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <g class="df-emblem" transform="translate(20 8)">
+  <path class="df-outline" d="M115 12H190C228 12 253 38 253 76V145C253 183 228 208 190 208H115V12Z" fill="none" stroke="url(#dfMetal)" stroke-width="13" stroke-linejoin="round"/>
+  <path class="df-page" d="M130 55H183L207 79V164H130V55Z" fill="#10234A" stroke="url(#dfMetal)" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M183 55V80H207" fill="none" stroke="#EAF6FF" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M146 101H190M146 119H190M146 137H177" stroke="url(#dfCyan)" stroke-width="7" stroke-linecap="round"/>
+  <path class="df-orbit" d="M73 144C95 188 164 199 218 164C267 132 279 76 248 43" fill="none" stroke="url(#dfCyan)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M76 145C99 106 144 88 185 92" fill="none" stroke="#D7F9FF" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+  <path d="M160 153L169 142L178 153L169 164L160 153Z" fill="#66E5FF"/>
+ </g>
+ <g class="df-wordmark">
+  <text x="300" y="119" font-family="Manrope,Arial,sans-serif" font-size="61" font-weight="800" letter-spacing="-3" fill="url(#dfText)">DocuFlow</text>
+  <path d="M302 139H571" stroke="url(#dfCyan)" stroke-width="2" opacity=".9"/>
+  <text x="303" y="165" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3.2" fill="#B7C9EA">SCHOOL DOCUMENT PORTAL</text>
+ </g>
+</svg>
+<div class="intro-bar"><i></i></div></div>
+<div class="app">
+<section class="auth" id="authView">
+ <div class="hero"><div class="brand"><svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 7H35C49 7 57 16 57 31V54H13V7Z" fill="none" stroke="#8EA8FF" stroke-width="5"/><path d="M23 19H37L44 26V44H23V19Z" fill="#14264A" stroke="#AFC5FF" stroke-width="2.5"/><path d="M28 31H39M28 36H39" stroke="#43D8F0" stroke-width="2.5" stroke-linecap="round"/></svg><span>DocuFlow<small>SCHOOL DOCUMENT PORTAL</small></span></div><div class="hero-copy"><span class="eyebrow">LESS PAPERWORK. MORE POSSIBILITIES.</span><h2>Your campus,<br><em>one step simpler.</em></h2><p>Request the documents you need, follow every update, and keep your academic paperwork organized — all in one place.</p></div><div class="hero-foot">A better way to move forward. <span>✦</span></div></div>
+ <div class="auth-side"><div class="auth-card"><div class="mobile-brand brand"><svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="brandVec" x1="8" y1="7" x2="56" y2="58"><stop stop-color="#AFC5FF"/><stop offset="1" stop-color="#43D8F0"/></linearGradient></defs><path d="M13 7H35C49 7 57 16 57 31V54H13V7Z" fill="none" stroke="url(#brandVec)" stroke-width="5" stroke-linejoin="round"/><path d="M23 19H37L44 26V44H23V19Z" fill="#14264A" stroke="#AFC5FF" stroke-width="2.5"/><path d="M37 19V26H44M28 31H39M28 36H39" stroke="#57DDF0" stroke-width="2.5" stroke-linecap="round"/><path d="M8 45C17 57 38 57 51 43" fill="none" stroke="#43D8F0" stroke-width="3" stroke-linecap="round"/></svg><span>DocuFlow<small>SCHOOL DOCUMENT PORTAL</small></span></div><div id="authHead"><span class="eyebrow">STUDENT PORTAL</span><h3>Welcome back.</h3><p class="sub">Sign in to access your document workspace.</p></div>
+ <form id="loginForm"><label class="field">Email address<input id="loginEmail" type="email" placeholder="Enter your Gmail address" required></label><label class="field">Password<div class="password"><input id="loginPass" type="password" placeholder="Enter your password" required><button class="show-pass" type="button" id="showPass">Show</button></div></label><div class="form-line"><label><input type="checkbox"> Keep me signed in</label><button class="link" type="button" data-auth="forgot">Forgot password?</button></div><button class="btn primary" type="submit">Sign in <span class="arrow">↗</span></button></form>
+ <form id="signupForm" class="hidden"><label class="field">Full name<input id="newName" required placeholder="Your complete name"></label><label class="field">Student email<input id="newEmail" type="email" required placeholder="Enter your Gmail address"></label><label class="field">Password<input id="newPass" type="password" minlength="6" required placeholder="At least 6 characters"></label><button class="btn primary" type="submit">Create account <span class="arrow">↗</span></button></form>
+ <form id="forgotForm" class="hidden"><label class="field">Email address<input id="resetEmail" type="email" required placeholder="Enter your Gmail address"></label><button class="btn primary" type="submit">Continue <span class="arrow">↗</span></button></form>
+ <div class="auth-bottom" id="authSwitch">New to DocuFlow? <button type="button" data-auth="signup">Create an account</button></div><div class="auth-role-switch"><span>Sign in as</span><button type="button" id="studentAccess" class="active">Student</button></div><div class="admin-access-bottom"><button type="button" id="adminAccess">Administrator access <span aria-hidden="true">↗</span></button><small>For authorized school staff only</small></div><p class="disclaimer">Preview environment · Demo accounts saved in this browser</p></div></div>
+</section>
+<section class="portal hidden" id="portalView"><aside class="sidebar" id="sidebar"><div class="brand"><svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="brandVec" x1="8" y1="7" x2="56" y2="58"><stop stop-color="#AFC5FF"/><stop offset="1" stop-color="#43D8F0"/></linearGradient></defs><path d="M13 7H35C49 7 57 16 57 31V54H13V7Z" fill="none" stroke="url(#brandVec)" stroke-width="5" stroke-linejoin="round"/><path d="M23 19H37L44 26V44H23V19Z" fill="#14264A" stroke="#AFC5FF" stroke-width="2.5"/><path d="M37 19V26H44M28 31H39M28 36H39" stroke="#57DDF0" stroke-width="2.5" stroke-linecap="round"/><path d="M8 45C17 57 38 57 51 43" fill="none" stroke="#43D8F0" stroke-width="3" stroke-linecap="round"/></svg><span>DocuFlow<small>DOCUMENT PORTAL</small></span></div><div class="nav-caption">WORKSPACE</div><nav class="nav" id="nav"></nav><div class="side-bottom"><div class="tip"><b>✦ Need a hand?</b><p>Keep your request reference number handy when contacting the Registrar's Office.</p></div><div class="user-row"><span class="avatar" id="sideAvatar">AS</span><span><b id="sideName">Alex Student</b><small id="sideRole">Student account</small></span></div><button class="logout" id="logout">↪ &nbsp; Log out</button></div></aside><main class="main"><header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">Workspace &nbsp; / &nbsp; <b id="crumb">Overview</b></div><div class="top-right"><span class="date" id="dateText"></span><span class="avatar" id="topAvatar">AS</span></div></header><div class="page" id="page"></div></main></section>
+</div>
+<div class="modal-bg hidden" id="modalBg"><div class="modal"><div class="modal-symbol">✦</div><h3 id="modalTitle">Confirm log out?</h3><p id="modalText">Are you sure you want to log out of DocuFlow?</p><div class="modal-actions"><button class="btn secondary" id="modalCancel">Cancel</button><button class="btn primary" id="modalOk" style="width:auto">Yes, log out</button></div></div></div><div class="toast-wrap" id="toasts"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const docs=[
+['Enrollment','Certificate of Enrollment (COE)','Proof of current enrollment','▤'],['Enrollment','Certificate of Registration (COR)','Official registration record','▤'],
+['Academic','Transcript of Records (TOR)','Academic record of grades and units','▧'],['Academic','Certificate of Grades (COG)','Certification of grades received','▧'],['Academic','Certificate of Units Earned','Summary of earned academic units','▧'],['Academic','Certificate of Academic Standing','Academic standing certification','▧'],
+['Character','Certificate of Good Moral Character','Character certification','✧'],['Graduation','Certificate of Graduation','Confirmation of graduation','⌑'],['Graduation','Certificate of Candidacy for Graduation','For students applying to graduate','⌑'],['Transfer','Honorable Dismissal / Transfer Credentials','For transfer to another institution','⇢'],['Other','Other Registrar Certifications','Other registrar-issued certifications','＋'],['Other','Other School Documents','Other school document requests','＋']];
+let user=null,role='student',active='dashboard';
+const demoSeedRequests=[
+{ref:'DF-2026-0148',student:'Alex Student',doc:'Certificate of Enrollment (COE)',date:'Nov 24, 2026',status:'Pending',purpose:'Personal copy',copies:1,notes:'',studentEmail:'student@demo.com'},
+{ref:'DF-2026-0142',student:'Alex Student',doc:'Certificate of Grades (COG)',date:'Nov 20, 2026',status:'Processing',purpose:'Scholarship',copies:1,notes:'',studentEmail:'student@demo.com'},
+{ref:'DF-2026-0131',student:'Jamie Cruz',doc:'Transcript of Records (TOR)',date:'Nov 18, 2026',status:'Completed',purpose:'Further studies',copies:1,notes:'',studentEmail:'jamie@demo.com'}];
+let requests=[];
+try{requests=JSON.parse(localStorage.getItem('docuflow_demo_requests')||'null')||demoSeedRequests}catch(e){requests=demoSeedRequests}
+function saveDfRequests(){try{localStorage.setItem('docuflow_demo_requests',JSON.stringify(requests))}catch(e){toast('Could not save demo request in this browser.','bad')}}
+const demoSeedStudents=[{name:'Alex Student',email:'student@demo.com'},{name:'Jamie Cruz',email:'jamie@demo.com'},{name:'Taylor Reyes',email:'taylor@demo.com'}];
+let students=[];
+try{students=JSON.parse(localStorage.getItem('docuflow_demo_students')||'null')||demoSeedStudents}catch(e){students=demoSeedStudents}
+function saveDfStudents(){try{localStorage.setItem('docuflow_demo_students',JSON.stringify(students))}catch(e){toast('Could not save account in this browser.','bad')}}
+let demoAccounts=[];
+try{demoAccounts=JSON.parse(localStorage.getItem('docuflow_demo_accounts')||'[]')}catch(e){demoAccounts=[]}
+function saveDfAccounts(){try{localStorage.setItem('docuflow_demo_accounts',JSON.stringify(demoAccounts))}catch(e){toast('Could not save account in this browser.','bad')}}
+const navStudent=[['dashboard','⌂','Overview'],['catalog','▤','Document catalog'],['new','＋','New request'],['requests','◷','My requests'],['profile','◎','My profile']];
+const navAdmin=[['dashboard','⌂','Overview'],['manage','▦','Manage requests'],['students','♙','Students'],['catalog','▤','Document catalog'],['profile','◎','Profile']];
+function toast(msg,type='good'){if(type==='bad'){$$('.toast.bad').forEach(x=>x.remove())}let el=document.createElement('div');el.className='toast '+type;el.textContent=msg;$('#toasts').append(el);setTimeout(()=>el.remove(),3000)}
+function initials(name){return name.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()}
+function authMode(mode){['loginForm','signupForm','forgotForm'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==mode+'Form'));let heads={login:['STUDENT PORTAL','Welcome back.','Sign in to access your document workspace.'],signup:['GET STARTED','Create your account.','Create a student demo account. It will remain saved in this browser.'],forgot:['ACCOUNT RECOVERY','Reset your password.','Enter your email to simulate a reset request.']};$('#authHead').innerHTML=`<span class="eyebrow">${heads[mode][0]}</span><h3>${heads[mode][1]}</h3><p class="sub">${heads[mode][2]}</p>`;$('#authSwitch').innerHTML=mode==='login'?'New to DocuFlow? <button type="button" data-auth="signup">Create an account</button>':`<button type="button" data-auth="login">← Back to sign in</button>`}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-auth]');if(b)authMode(b.dataset.auth);let n=e.target.closest('[data-go]');if(n)go(n.dataset.go)});
+$('#showPass').onclick=()=>{let i=$('#loginPass');i.type=i.type==='password'?'text':'password';$('#showPass').textContent=i.type==='password'?'Show':'Hide'};
+function enter(name,email,r){user={name,email};role=r;active='dashboard';$('#authView').classList.add('hidden');$('#portalView').classList.remove('hidden');$('#sideName').textContent=name;$('#sideRole').textContent=r==='admin'?'Administrator':'Student account';$('#sideAvatar').textContent=initials(name);$('#topAvatar').textContent=initials(name);$('#dateText').textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});renderNav();renderPage()}
+$('#loginForm').onsubmit=e=>{
+ e.preventDefault();
+ const em=$('#loginEmail').value.trim().toLowerCase(),pw=$('#loginPass').value;
+ if(em==='admin@demo.com'&&pw==='admin123'){enter('Registrar Admin',em,'admin');return}
+ if(em==='student@demo.com'&&pw==='student123'){enter('Alex Student',em,'student');return}
+ const account=demoAccounts.find(a=>a.email===em&&a.password===pw);
+ if(account){enter(account.name,account.email,'student');return}
+ toast('Email or password is incorrect. If this is a new account, create it again in this updated demo.','bad');
+};
+$('#signupForm').onsubmit=e=>{
+ e.preventDefault();
+ const name=$('#newName').value.trim(),email=$('#newEmail').value.trim().toLowerCase(),password=$('#newPass').value;
+ if(!name||!email||password.length<6)return;
+ if(email==='admin@demo.com'){toast('This email is reserved for administrator access.','bad');return}
+ if(demoAccounts.some(a=>a.email===email)||email==='student@demo.com'){toast('An account with this email already exists. Please sign in.','bad');authMode('login');$('#loginEmail').value=email;return}
+ demoAccounts.push({name,email,password,createdAt:new Date().toISOString()});
+ students.push({name,email});saveDfAccounts();saveDfStudents();
+ $('#signupForm').reset();authMode('login');$('#loginEmail').value=email;$('#loginPass').value='';
+ toast('Account created and saved on this browser. Please sign in.');
+};
+$('#forgotForm').onsubmit=e=>{e.preventDefault();toast('Demo only: password reset is not connected.');authMode('login')};
+$('#adminAccess').onclick=()=>{authMode('login');$('#loginEmail').value='admin@demo.com';$('#loginPass').value='';toast('Admin demo sign-in selected.')};
+function renderNav(){let items=role==='admin'?navAdmin:navStudent;$('#nav').innerHTML=items.map(([id,ico,label])=>`<button class="${active===id?'active':''}" data-go="${id}"><span class="nav-ico">${ico}</span>${label}</button>`).join('')}
+function go(id){active=id;$('#sidebar').classList.remove('open');renderNav();renderPage();window.scrollTo({top:0,behavior:'smooth'})}
+function head(k,t,d,action=''){return `<div class="page-head"><div><div class="kicker">${k}</div><h1>${t}</h1><p>${d}</p></div>${action}</div>`}
+function stat(label,value,icon,note){return `<div class="stat"><div class="stat-label">${label}<span class="stat-icon">${icon}</span></div><strong>${value}</strong><small>${note}</small></div>`}
+function badge(s){return `<span class="pill ${s.toLowerCase()}">${s}</span>`}
+function tableRows(rows,admin=false){return rows.map(r=>`<tr><td class="ref">${r.ref}</td>${admin?`<td>${r.student}</td>`:''}<td>${r.doc}</td><td>${r.date}</td><td>${badge(r.status)}</td><td><button class="action-link" data-detail="${r.ref}">Details ↗</button></td></tr>`).join('')}
+function tablePanel(title,desc,rows,admin=false,link=''){return `<section class="panel"><div class="panel-head"><div><h3>${title}</h3><p>${desc}</p></div>${link?`<button class="link" data-go="${link}">View all ↗</button>`:''}</div><div class="table-scroll"><table><thead><tr><th>REFERENCE</th>${admin?'<th>STUDENT</th>':''}<th>DOCUMENT</th><th>DATE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody>${rows||''}</tbody></table></div></section>`}
+function dashboard(){let mine=role==='admin'?requests:requests.filter(r=>(r.studentEmail||'').toLowerCase()===user.email.toLowerCase() || (!r.studentEmail&&r.student===user.name));let pending=mine.filter(r=>r.status==='Pending').length,processing=mine.filter(r=>r.status==='Processing').length,completed=mine.filter(r=>r.status==='Completed').length;let counts=role==='admin'?`<div class="stats">${stat('Registered students',students.length,'♙','Demo student accounts')}${stat('Total requests',requests.length,'▦','All submitted requests')}${stat('Pending',pending,'◷','Awaiting review')}${stat('Completed',completed,'✓','Marked completed')}</div>`:`<div class="stats">${stat('Total requests',mine.length,'▦','Your submitted requests')}${stat('Pending',pending,'◷','Awaiting review')}${stat('Processing',processing,'↻','Being prepared')}${stat('Completed',completed,'✓','Ready for release')}</div>`;let rows=tableRows(mine.slice(0,5),role==='admin');return head(role==='admin'?'ADMINISTRATION':'STUDENT WORKSPACE',role==='admin'?'Administrator overview':`Hello, ${user.name.split(' ')[0]}.`,role==='admin'?'Here is the current activity across the document portal.':'Your academic document requests, all in one place.',role==='student'?'<button class="btn primary" data-go="new">＋ New request</button>':'')+counts+`<div class="grid-main">${tablePanel('Recent requests','Latest activity in the portal',rows,role==='admin',role==='admin'?'manage':'requests')}<section class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p>Jump into your workspace</p></div></div><div class="panel-body"><div class="quick-grid">${(role==='admin'?[['▦','Review requests','manage'],['♙','View students','students'],['▤','Document catalog','catalog'],['◎','Profile settings','profile']]:[['▤','Browse documents','catalog'],['＋','Request a document','new'],['◷','Track a request','requests'],['◎','My profile','profile']]).map(x=>`<button class="quick" data-go="${x[2]}"><span>${x[0]}</span><b>${x[1]}</b><small>Open workspace ↗</small></button>`).join('')}</div></div></section></div>`}
+function catalogPage(){return head('DOCUMENT SERVICES','Document catalog','Browse the documents available through the Registrar’s Office.')+`<div class="catalog-grid">${docs.map((d,i)=>`<article class="doc-card"><div class="doc-icon">${d[3]}</div><div class="kicker">${d[0]}</div><h3>${d[1]}</h3><p>${d[2]}</p><div class="doc-meta"><small>Registrar service</small><button class="outline" data-request="${i}">Request ↗</button></div></article>`).join('')}</div>`}
+function newRequest(index=0){return head('DOCUMENT SERVICES','New document request','Complete the details below. This demo does not submit to your school.')+`<section class="panel request-form"><div class="panel-head"><div><h3>Request details</h3><p>Fields marked with * are required.</p></div></div><div class="panel-body"><form id="requestForm" class="form-grid"><label class="field full">Document type *<select id="docType" required>${docs.map((d,i)=>`<option value="${i}" ${i===index?'selected':''}>${d[1]}</option>`).join('')}</select></label><label class="field">Purpose of request *<select id="purpose" required><option value="">Select purpose</option><option>Personal copy</option><option>Employment</option><option>Scholarship</option><option>Transfer to another school</option><option>Further studies</option><option>Other</option></select></label><label class="field">Number of copies *<select id="copies"><option>1</option><option>2</option><option>3</option></select></label><label class="field full">Additional notes<textarea id="notes" placeholder="Add any details the Registrar should know (optional)"></textarea></label><div class="full" style="color:#7184a6;font-size:9px;line-height:1.7;margin:3px 0 15px">Demo notice: your purpose, copy count, and additional notes are included in the request details. Requirements, fees, and processing times are sample information only.</div><div class="form-actions full"><button type="button" class="btn secondary" data-go="catalog">Cancel</button><button class="btn primary" type="submit" style="width:auto">Submit demo request ↗</button></div></form></div></section>`}
+function requestsPage(){let mine=role==='admin'?requests:requests.filter(r=>(r.studentEmail||'').toLowerCase()===user.email.toLowerCase() || (!r.studentEmail&&r.student===user.name));return head(role==='admin'?'ADMINISTRATION':'MY WORKSPACE',role==='admin'?'Manage requests':'My requests',role==='admin'?'Review requests and update their demo status.':'Track the progress of your submitted document requests.')+`<div class="filter-row"><input id="searchReq" placeholder="Search reference or document…"><select id="statusFilter"><option value="">All statuses</option><option>Pending</option><option>Processing</option><option>Completed</option><option>Rejected</option></select></div><div id="requestTable">${tablePanel('Request history',`${mine.length} request(s)`,tableRows(mine,role==='admin'))}</div>`}
+function studentsPage(){return head('ADMINISTRATION','Student directory','Sample student accounts in this prototype.')+`<section class="panel"><div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>EMAIL</th><th>ACCOUNT TYPE</th></tr></thead><tbody>${students.map(s=>`<tr><td class="ref">${s.name}</td><td>${s.email}</td><td>Student</td></tr>`).join('')}</tbody></table></div></section>`}
+function profilePage(){return head('ACCOUNT','My profile','Your demo account information.')+`<div class="profile-box"><section class="panel profile-summary"><div class="avatar">${initials(user.name)}</div><h3>${user.name}</h3><p>${role==='admin'?'Administrator':'Student account'}</p></section><section class="panel"><div class="panel-head"><h3>Personal information</h3></div><div class="panel-body"><label class="field">Full name<input value="${user.name}" readonly></label><label class="field">Email address<input value="${user.email}" readonly></label><label class="field">Account role<input value="${role==='admin'?'Administrator':'Student'}" readonly></label><p style="color:#7184a6;font-size:9px">Profile editing will be available after backend integration.</p></div></section></div>`}
+function renderPage(){let html=active==='dashboard'?dashboard():active==='catalog'?catalogPage():active==='new'?newRequest():active==='requests'||active==='manage'?requestsPage():active==='students'?studentsPage():profilePage();$('#page').innerHTML=html+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Preview environment · Demo accounts saved in this browser</span></footer>`;$('#crumb').textContent=({dashboard:'Overview',catalog:'Document catalog',new:'New request',requests:'My requests',manage:'Manage requests',students:'Students',profile:'Profile'})[active]||'Overview';if($('#requestForm'))$('#requestForm').onsubmit=submitRequest;if($('#searchReq')){let filter=()=>{let q=$('#searchReq').value.toLowerCase(),s=$('#statusFilter').value;let mine=role==='admin'?requests:requests.filter(r=>(r.studentEmail||'').toLowerCase()===user.email.toLowerCase() || (!r.studentEmail&&r.student===user.name));let list=mine.filter(r=>(r.ref+r.doc+(r.student||'')).toLowerCase().includes(q)&&(!s||r.status===s));$('#requestTable').innerHTML=tablePanel('Request history',`${list.length} matching request(s)`,tableRows(list,role==='admin'))};$('#searchReq').oninput=filter;$('#statusFilter').onchange=filter}}
+function submitRequest(e){e.preventDefault();let d=docs[Number($('#docType').value)];let r={ref:'DF-2026-'+String(Math.floor(1500+Math.random()*8000)),student:user.name,doc:d[1],date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),status:'Pending'};requests.unshift(r);toast('Demo request submitted. Reference: '+r.ref);go('requests')}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-request]');if(b)go('new'),setTimeout(()=>{$('#docType').value=b.dataset.request},0);let d=e.target.closest('[data-detail]');if(d){let r=requests.find(x=>x.ref===d.dataset.detail);if(role==='admin'){let next={Pending:'Processing',Processing:'Completed',Completed:'Completed',Rejected:'Rejected'}[r.status];showModal('Update request status',`Change ${r.ref} from ${r.status} to ${next}?`,()=>{r.status=next;saveDfRequests();toast('Request status updated.');renderPage()},'Update status')}else toast(`${r.ref} · ${r.doc} · ${r.status}`)}});
+function showModal(title,text,action,label){$('#modalTitle').textContent=title;$('#modalText').textContent=text;$('#modalOk').textContent=label||'Continue';$('#modalBg').classList.remove('hidden');$('#modalOk').onclick=()=>{ $('#modalBg').classList.add('hidden');action()}}
+$('#modalCancel').onclick=()=>$('#modalBg').classList.add('hidden');$('#logout').onclick=()=>showModal('Log out of DocuFlow?','Are you sure you want to log out? Your demo session will end.',()=>{user=null;$('#portalView').classList.add('hidden');$('#authView').classList.remove('hidden');$('#loginForm').reset();authMode('login')},'Yes, log out');
+$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');$('#sidebar').addEventListener('click',e=>{if(e.target.closest('[data-go]')&&innerWidth<=680)$('#sidebar').classList.remove('open')});
+
+document.addEventListener('click',e=>{if(innerWidth<=680 && $('#sidebar')?.classList.contains('open') && !e.target.closest('#sidebar') && !e.target.closest('#menuBtn'))$('#sidebar').classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#modalBg').classList.add('hidden');$('#sidebar')?.classList.remove('open')}});
+
+
+/* DocuFlow usability fixes: student/admin separation + persistent demo inbox */
+let dfMessages=[];
+try{dfMessages=JSON.parse(localStorage.getItem('docuflow_demo_messages')||'[]')}catch(e){dfMessages=[]}
+function saveDfMessages(){try{localStorage.setItem('docuflow_demo_messages',JSON.stringify(dfMessages))}catch(e){toast('Could not save messages in this browser.','bad')}}
+function dfEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dfMessageCard(m){
+ const date=new Date(m.time).toLocaleString();
+ return `<article class="message-card"><div class="message-top"><b>${dfEsc(m.from)} <small>· ${dfEsc(m.fromRole)}</small></b><small>${date}</small></div><p>${dfEsc(m.text)}</p>${m.reply?`<div class="message-reply"><b>ADMIN REPLY</b><p>${dfEsc(m.reply)}</p></div>`:''}${role==='admin'&&!m.reply?`<button class="outline" style="margin-top:12px" data-reply="${dfEsc(m.id)}">Reply to student</button>`:''}</article>`;
+}
+renderNav=function(){
+ let items=role==='admin'
+ ?[['dashboard','⌂','Overview'],['manage','▦','Manage requests'],['inbox','✉','Student messages'],['students','♙','Students'],['catalog','▤','Document catalog'],['profile','◎','My profile']]
+ :[['dashboard','⌂','Overview'],['catalog','▤','Document catalog'],['new','＋','New request'],['requests','◷','My requests'],['contact','✉','Contact admin'],['profile','◎','My profile']];
+ $('#nav').innerHTML=items.map(([id,ico,label])=>`<button class="${active===id?'active':''}" data-go="${id}"><span class="nav-ico">${ico}</span>${label}${id==='inbox'&&dfMessages.some(m=>!(m.replies||[]).some(x=>x.fromRole==='Admin'))?'<span style="margin-left:auto;color:var(--cyan)">●</span>':''}</button>`).join('');
+};
+go=function(id){
+ if(role==='admin'&&id==='new'){toast('Only student accounts can submit document requests.','bad');return}
+ if(role==='student'&&(id==='manage'||id==='inbox'||id==='students')){toast('This page is only available to administrators.','bad');return}
+ active=id;$('#sidebar').classList.remove('open');renderNav();renderPage();window.scrollTo({top:0,behavior:'smooth'});
+};
+const dfOriginalCatalogPage=catalogPage;
+catalogPage=function(){
+ if(role==='admin')return head('ADMINISTRATION','Document catalog','View the registrar document types available to students.')+
+ `<div class="catalog-grid">${docs.map(d=>`<article class="doc-card"><div class="doc-icon">${d[3]}</div><div class="kicker">${d[0]}</div><h3>${d[1]}</h3><p>${d[2]}</p><div class="doc-meta"><small>Student service</small><span class="pill completed">Available to students</span></div></article>`).join('')}</div>`;
+ return dfOriginalCatalogPage();
+};
+const dfOriginalRenderPage=renderPage;
+renderPage=function(){
+ if(active==='contact'){
+   let mine=dfMessages.filter(m=>m.studentEmail===user.email);
+   let content=head('STUDENT SUPPORT','Contact the Registrar / Admin','Send a message to the administrator. Your demo messages are saved in this browser.')+
+   `<section class="panel" style="max-width:850px"><div class="panel-head"><div><h3>Send a message</h3><p>Only your student account can start a message.</p></div></div><div class="panel-body"><form id="studentMessageForm" class="message-form"><label class="field">Subject<input id="messageSubject" required maxlength="90" placeholder="e.g. Question about my document request"></label><label class="field">Message<textarea id="messageText" required maxlength="1500" placeholder="Write your message to the Registrar or administrator…"></textarea></label><div style="display:flex;justify-content:flex-end"><button class="btn primary" type="submit" style="width:auto">Send message ↗</button></div></form></div></section>
+   <section class="panel" style="max-width:850px;margin-top:15px"><div class="panel-head"><div><h3>Message history</h3><p>Your messages and administrator replies</p></div></div><div class="panel-body"><div class="message-list">${mine.length?mine.slice().reverse().map(dfMessageCard).join(''):'<div class="message-empty">You have not sent any messages yet.</div>'}</div></div></section>`;
+   $('#page').innerHTML=content+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Demo messages are stored locally in this browser</span></footer>`;
+   $('#crumb').textContent='Contact admin';
+   $('#studentMessageForm').onsubmit=e=>{e.preventDefault();let m={id:'MSG-'+Date.now(),student:user.name,studentEmail:user.email,from:user.name,fromRole:'Student',subject:$('#messageSubject').value.trim(),text:$('#messageText').value.trim(),time:new Date().toISOString(),reply:''};if(!m.text)return;dfMessages.push(m);saveDfMessages();toast('Message sent to the admin inbox.');renderPage()};
+   return;
+ }
+ if(active==='inbox'){
+   let content=head('ADMINISTRATION','Student messages','Messages sent by student accounts. Reply here and students can see your response.')+
+   `<section class="panel"><div class="panel-head"><div><h3>Inbox</h3><p>${dfMessages.length} message(s) · Stored in this browser</p></div></div><div class="panel-body"><div class="message-list">${dfMessages.length?dfMessages.slice().reverse().map(dfMessageCard).join(''):'<div class="message-empty">No student messages yet.</div>'}</div></div></section>`;
+   $('#page').innerHTML=content+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Demo inbox · Local browser storage</span></footer>`;
+   $('#crumb').textContent='Student messages';return;
+ }
+ dfOriginalRenderPage();
+};
+submitRequest=function(e){
+ if(role!=='student'){e.preventDefault();toast('Administrator accounts cannot submit document requests.','bad');return}
+ e.preventDefault();
+ let d=docs[Number($('#docType').value)];
+ let r={
+  ref:'DF-2026-'+String(Math.floor(1500+Math.random()*8000)),
+  student:user.name,studentEmail:user.email,doc:d[1],
+  date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),
+  status:'Pending',purpose:$('#purpose').value,
+  copies:Number($('#copies').value),notes:$('#notes').value.trim()
+ };
+ requests.unshift(r);saveDfRequests();
+ toast('Demo request submitted. Admin can view your request details. Reference: '+r.ref);
+ go('requests');
+};
+document.addEventListener('click',e=>{
+ let reply=e.target.closest('[data-reply]');
+ if(reply){let m=dfMessages.find(x=>x.id===reply.dataset.reply);if(!m)return;
+   showModal('Reply to '+m.student,`Message: ${m.text}`,()=>{let answer=prompt('Write your reply to the student:');if(answer&&answer.trim()){m.reply=answer.trim();m.replyTime=new Date().toISOString();saveDfMessages();toast('Reply sent. Student can see it in Contact admin.');renderPage()}},'Continue');
+ }
+});
+/* Guard the catalog request shortcut and route so admins never get a request form. */
+const dfRequestClickGuard=document.addEventListener('click',e=>{
+ let b=e.target.closest('[data-request]');
+ if(b&&role==='admin'){e.preventDefault();e.stopImmediatePropagation();toast('Only students can request documents.','bad')}
+},true);
+
+
+/* Show the complete student-submitted request details to the administrator. */
+document.addEventListener('click',e=>{
+ const detail=e.target.closest('[data-detail]');
+ if(!detail)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const r=requests.find(x=>x.ref===detail.dataset.detail);
+ if(!r)return;
+ const info=[
+  `Reference: ${r.ref}`,
+  `Student: ${r.student}`,
+  `Document: ${r.doc}`,
+  `Date submitted: ${r.date}`,
+  `Status: ${r.status}`,
+  `Purpose: ${r.purpose||'Not specified'}`,
+  `Number of copies: ${r.copies||1}`,
+  `Additional notes: ${r.notes||'No additional notes'}`
+ ].join('\\n');
+ if(role==='admin'){
+   const next={Pending:'Processing',Processing:'Completed',Completed:'Completed',Rejected:'Rejected'}[r.status]||r.status;
+   showModal('Request details',info+`\\n\\nAdmin action: ${r.status==='Completed'?'Already completed':`Update status to ${next}`}`,()=>{
+     if(r.status!=='Completed'){r.status=next;saveDfRequests();toast('Request reviewed and status updated.');renderPage()}
+   },r.status==='Completed'?'Close':'Update status');
+ }else{
+   $('#modalTitle').textContent='Your request details';
+   $('#modalText').textContent=info;
+   $('#modalText').style.whiteSpace='pre-wrap';
+   $('#modalOk').textContent='Close';
+   $('#modalBg').classList.remove('hidden');
+   $('#modalOk').onclick=()=>$('#modalBg').classList.add('hidden');
+ }
+},true);
+window.addEventListener('storage',e=>{
+ if(e.key==='docuflow_demo_requests'){try{requests=JSON.parse(e.newValue)||requests; if($('#portalView')&&!$('#portalView').classList.contains('hidden'))renderPage()}catch(err){}}
+ if(e.key==='docuflow_demo_messages'){try{dfMessages=JSON.parse(e.newValue)||dfMessages;if(role==='admin'&&active==='inbox')renderPage()}catch(err){}}
+});
+
+
+/* Two-way conversation threads: student <-> administrator */
+function dfThreadMarkup(m){
+ const replies=Array.isArray(m.replies)?m.replies:(m.reply?[{from:'Administrator',fromRole:'Admin',text:m.reply,time:m.replyTime||m.time}]:[]);
+ return `<article class="message-card" style="padding:16px">
+  <div class="message-top"><b>${dfEsc(m.subject||'Message to Admin')}</b><small>${new Date(m.time).toLocaleString()}</small></div>
+  <div class="message-reply" style="border-left-color:#7f9cff"><b>${dfEsc(m.student)} · STUDENT</b><p>${dfEsc(m.text)}</p></div>
+  ${replies.map(x=>`<div class="message-reply" style="margin-left:14px;border-left-color:${x.fromRole==='Admin'?'var(--cyan)':'#8b9cff'}"><b>${dfEsc(x.from)} · ${x.fromRole==='Admin'?'ADMIN':'STUDENT'}</b><small style="display:block;color:#8293b3;margin-bottom:5px">${new Date(x.time).toLocaleString()}</small><p>${dfEsc(x.text)}</p></div>`).join('')}
+  <form class="thread-reply-form" data-thread="${dfEsc(m.id)}" style="display:grid;gap:9px;margin-top:13px">
+   <textarea name="replyText" required maxlength="1500" placeholder="${role==='admin'?'Write a reply to this student…':'Reply to the administrator…'}" style="min-height:76px;width:100%;"></textarea>
+   <div style="display:flex;justify-content:flex-end"><button class="btn primary" type="submit" style="width:auto">Send reply ↗</button></div>
+  </form>
+ </article>`;
+}
+const dfBaseRenderPage=renderPage;
+renderPage=function(){
+ if(active==='contact'&&role==='student'){
+   const mine=dfMessages.filter(m=>m.studentEmail===user.email);
+   const content=head('STUDENT SUPPORT','Contact the Registrar / Admin','Send a message and continue the conversation here. The administrator can reply to you, and you can reply back.')+
+   `<section class="panel" style="max-width:850px"><div class="panel-head"><div><h3>New message</h3><p>Start a conversation with the administrator.</p></div></div><div class="panel-body"><form id="studentMessageForm" class="message-form"><label class="field">Subject<input id="messageSubject" required maxlength="90" placeholder="e.g. Question about my document request"></label><label class="field">Message<textarea id="messageText" required maxlength="1500" placeholder="Write your message…"></textarea></label><div style="display:flex;justify-content:flex-end"><button class="btn primary" type="submit" style="width:auto">Send message ↗</button></div></form></div></section>
+   <section class="panel" style="max-width:850px;margin-top:15px"><div class="panel-head"><div><h3>Your conversations</h3><p>${mine.length} conversation(s) · You can reply to every admin response</p></div></div><div class="panel-body"><div class="message-list">${mine.length?mine.slice().reverse().map(dfThreadMarkup).join(''):'<div class="message-empty">No conversations yet. Send your first message above.</div>'}</div></div></section>`;
+   $('#page').innerHTML=content+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Demo inbox · Same browser storage</span></footer>`;
+   $('#crumb').textContent='Contact admin';
+   $('#studentMessageForm').onsubmit=e=>{e.preventDefault();let text=$('#messageText').value.trim();if(!text)return;dfMessages.push({id:'MSG-'+Date.now(),student:user.name,studentEmail:user.email,from:user.name,fromRole:'Student',subject:$('#messageSubject').value.trim(),text,time:new Date().toISOString(),replies:[]});saveDfMessages();toast('Message sent. You can follow the admin reply here.');renderPage()};
+   return;
+ }
+ if(active==='inbox'&&role==='admin'){
+   const content=head('ADMINISTRATION','Student messages','Reply to students here. Every conversation supports replies from both sides.')+
+   `<section class="panel"><div class="panel-head"><div><h3>Student inbox</h3><p>${dfMessages.length} conversation(s) · Reply directly to the student</p></div></div><div class="panel-body"><div class="message-list">${dfMessages.length?dfMessages.slice().reverse().map(dfThreadMarkup).join(''):'<div class="message-empty">No student messages yet.</div>'}</div></div></section>`;
+   $('#page').innerHTML=content+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Demo inbox · Same browser storage</span></footer>`;
+   $('#crumb').textContent='Student messages';return;
+ }
+ dfBaseRenderPage();
+};
+document.addEventListener('submit',e=>{
+ const form=e.target.closest('.thread-reply-form');
+ if(!form)return;
+ e.preventDefault();
+ const m=dfMessages.find(x=>x.id===form.dataset.thread);
+ const input=form.querySelector('[name="replyText"]');
+ const text=input?.value.trim();
+ if(!m||!text)return;
+ if(!Array.isArray(m.replies))m.replies=m.reply?[{from:'Administrator',fromRole:'Admin',text:m.reply,time:m.replyTime||m.time}]:[];
+ m.replies.push({from:role==='admin'?'Administrator':user.name,fromRole:role==='admin'?'Admin':'Student',text,time:new Date().toISOString()});
+ saveDfMessages();
+ toast(role==='admin'?'Reply sent to student.':'Reply sent to administrator.');
+ renderPage();
+},true);
+
+
+/* Request-linked conversation: the student note and all replies stay attached to that request. */
+function dfOpenRequestThread(ref){
+ const r=requests.find(x=>x.ref===ref); if(!r)return;
+ if(!Array.isArray(r.conversation))r.conversation=[];
+ const isAdmin=role==='admin';
+ const thread=[...(r.notes?[{from:r.student||'Student',fromRole:'Student',text:r.notes,time:r.date||new Date().toISOString(),initial:true}]:[]),...r.conversation];
+ let overlay=document.getElementById('dfRequestThreadModal');
+ if(!overlay){overlay=document.createElement('div');overlay.id='dfRequestThreadModal';overlay.className='modal-bg';document.body.appendChild(overlay)}
+ overlay.innerHTML=`<div class="modal" style="width:min(640px,94vw);max-height:86vh;overflow:auto;text-align:left">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><span class="eyebrow">${isAdmin?'ADMINISTRATION':'MY REQUEST'}</span><h3 style="margin:7px 0">Request conversation</h3><p style="margin:0;color:#93a5c5;font-size:12px">${dfEsc(r.ref)} · ${dfEsc(r.doc)}</p></div><button type="button" id="dfCloseThread" class="outline">✕</button></div>
+  <div class="message-card" style="margin-top:16px"><div class="message-top"><b>Request details</b><span class="pill">${dfEsc(r.status)}</span></div>
+   <p><b>Student:</b> ${dfEsc(r.student)}<br><b>Purpose:</b> ${dfEsc(r.purpose||'Not specified')}<br><b>Copies:</b> ${dfEsc(r.copies||1)}<br><b>Additional notes:</b> ${dfEsc(r.notes||'No additional notes')}</p>
+  </div>
+  <div style="margin:16px 0 9px;font-weight:700">Conversation</div>
+  <div class="message-list" id="dfRequestThreadMessages">${thread.length?thread.map(x=>`<div class="message-reply" style="border-left-color:${x.fromRole==='Admin'?'var(--cyan)':'#8b9cff'}"><b>${dfEsc(x.from)} · ${x.fromRole==='Admin'?'ADMIN':'STUDENT'} ${x.initial?'· ORIGINAL NOTE':''}</b><small style="display:block;color:#8293b3;margin:4px 0">${x.time?new Date(x.time).toLocaleString():''}</small><p>${dfEsc(x.text)}</p></div>`).join(''):'<div class="message-empty">No additional conversation yet.</div>'}</div>
+  <form id="dfRequestThreadForm" style="display:grid;gap:10px;margin-top:16px">
+   <label class="field">${isAdmin?'Reply to student':'Reply to administrator'}<textarea id="dfRequestThreadText" required maxlength="1500" placeholder="Write your reply here…"></textarea></label>
+   <button class="btn primary" type="submit" style="width:100%">Send reply ↗</button>
+  </form>
+ </div>`;
+ overlay.classList.remove('hidden');
+ document.getElementById('dfCloseThread').onclick=()=>overlay.classList.add('hidden');
+ document.getElementById('dfRequestThreadForm').onsubmit=e=>{
+  e.preventDefault();const text=document.getElementById('dfRequestThreadText').value.trim();if(!text)return;
+  r.conversation.push({from:isAdmin?'Administrator':user.name,fromRole:isAdmin?'Admin':'Student',text,time:new Date().toISOString()});
+  saveDfRequests();
+  toast(isAdmin?'Reply sent to the student.':'Reply sent to the administrator.');
+  dfOpenRequestThread(ref);
+ };
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-detail]');
+ if(!b)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ dfOpenRequestThread(b.dataset.detail);
+},true);
+
+/* Admin inbox includes student request notes, not only general contact messages. */
+const dfThreadRenderPage=renderPage;
+renderPage=function(){
+ if(active==='inbox'&&role==='admin'){
+  const linked=requests.filter(r=>(r.notes&&r.notes.trim())||(r.conversation&&r.conversation.length));
+  const general=dfMessages.length;
+  const content=head('ADMINISTRATION','Student messages','General messages and notes attached to document requests. Reply directly to each student.')+
+  `<section class="panel"><div class="panel-head"><div><h3>Request messages</h3><p>${linked.length} request conversation(s)</p></div></div><div class="panel-body"><div class="message-list">${linked.length?linked.slice().reverse().map(r=>`<article class="message-card"><div class="message-top"><b>${dfEsc(r.student)} · ${dfEsc(r.ref)}</b><span class="pill">${dfEsc(r.status)}</span></div><p><b>${dfEsc(r.doc)}</b><br>${dfEsc(r.notes||'No original note')}<br><small>${(r.conversation||[]).length} replies</small></p><button class="btn primary" style="width:auto;margin-top:10px" data-detail="${dfEsc(r.ref)}">Open conversation ↗</button></article>`).join(''):'<div class="message-empty">No request notes or conversations yet.</div>'}</div></div></section>
+  <section class="panel" style="margin-top:16px"><div class="panel-head"><div><h3>General student messages</h3><p>${general} conversation(s)</p></div></div><div class="panel-body"><div class="message-list">${general?dfMessages.slice().reverse().map(dfThreadMarkup).join(''):'<div class="message-empty">No general messages yet.</div>'}</div></div></section>`;
+  $('#page').innerHTML=content+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Demo inbox · Same browser storage</span></footer>`;
+  $('#crumb').textContent='Student messages';return;
+ }
+ if(active==='requests'&&role==='student'){
+  const oldHtml=dashboard; // retain the original request list rendering below
+ }
+ dfThreadRenderPage();
+};
+
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  sendPasswordResetEmail, signOut, onAuthStateChanged, updateProfile
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCixB5xNFnZJ_pkTvYhxu6Ka9JZeZald-g",
+  authDomain: "docuflow-b206f.firebaseapp.com",
+  projectId: "docuflow-b206f",
+  storageBucket: "docuflow-b206f.firebasestorage.app",
+  messagingSenderId: "214319726264",
+  appId: "1:214319726264:web:5f19a6c26cc29bdf9bbe4d"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+let adminSignInRequested = false;
+
+function firebaseMessage(error) {
+  const messages = {
+    "auth/email-already-in-use": "An account already exists with this email address. Please sign in instead.",
+    "auth/invalid-email": "Please enter a valid email address.",
+    "auth/weak-password": "Please use a password with at least 6 characters.",
+    "auth/user-not-found": "No account was found with this email address.",
+    "auth/wrong-password": "Incorrect password. Please try again.",
+    "auth/invalid-credential": "Incorrect email address or password.",
+    "auth/too-many-requests": "Too many attempts. Please wait a moment and try again.",
+    "auth/network-request-failed": "Connection failed. Please check your internet connection.",
+    "auth/operation-not-allowed": "Email/Password sign-in is not enabled in Firebase Authentication.",
+    "auth/invalid-action-code": "This password reset link is invalid or has expired. Request a new one."
+  };
+  return messages[error.code] || "Authentication error: " + (error.message || error.code);
+}
+function showFirebaseError(error) { toast(firebaseMessage(error), "bad"); }
+
+async function enterFirebaseUser(firebaseUser) {
+  const token = await firebaseUser.getIdTokenResult(true);
+  const isAdmin = token.claims.admin === true;
+  if (adminSignInRequested && !isAdmin) {
+    await signOut(auth);
+    throw new Error("This account is not authorized for administrator access.");
+  }
+  if (!adminSignInRequested && isAdmin) {
+    // Admin accounts may still sign in through the regular form, but always receive the admin dashboard.
+  }
+  const displayName = firebaseUser.displayName || (isAdmin ? "DocuFlow Administrator" : "Student");
+  enter(displayName, firebaseUser.email, isAdmin ? "admin" : "student");
+  const notice = document.querySelector(".disclaimer");
+  if (notice) notice.textContent = "Connected to Firebase Authentication";
+  adminSignInRequested = false;
+}
+
+document.querySelector("#loginForm").onsubmit = async (event) => {
+  event.preventDefault();
+  const email = document.querySelector("#loginEmail").value.trim().toLowerCase();
+  const password = document.querySelector("#loginPass").value;
+  try {
+    const result = await signInWithEmailAndPassword(auth, email, password);
+    await enterFirebaseUser(result.user);
+  } catch (error) {
+    adminSignInRequested = false;
+    showFirebaseError(error);
+  }
+};
+
+document.querySelector("#signupForm").onsubmit = async (event) => {
+  event.preventDefault();
+  const name = document.querySelector("#newName").value.trim();
+  const email = document.querySelector("#newEmail").value.trim().toLowerCase();
+  const password = document.querySelector("#newPass").value;
+  if (!name || !email || password.length < 6) return;
+  try {
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(result.user, { displayName: name });
+    document.querySelector("#signupForm").reset();
+    await enterFirebaseUser(result.user);
+    toast("Your account has been created successfully.");
+  } catch (error) { showFirebaseError(error); }
+};
+
+document.querySelector("#forgotForm").onsubmit = async (event) => {
+  event.preventDefault();
+  const email = document.querySelector("#resetEmail").value.trim().toLowerCase();
+  try {
+    await sendPasswordResetEmail(auth, email);
+    toast("If an account exists for this email, a password reset link has been sent. Please check your inbox.");
+    document.querySelector("#forgotForm").reset();
+    authMode("login");
+  } catch (error) { showFirebaseError(error); }
+};
+
+document.querySelector("#studentAccess").onclick = () => {
+  adminSignInRequested = false;
+  authMode("login");
+  document.querySelector("#loginEmail").value = "";
+  document.querySelector("#loginPass").value = "";
+  document.querySelector("#loginEmail").placeholder = "Enter your Gmail address";
+  document.querySelector("#studentAccess").classList.add("active");
+  document.querySelector("#adminAccess").classList.remove("active");
+  document.querySelector("#authHead .eyebrow").textContent = "STUDENT PORTAL";
+  document.querySelector("#loginEmail").focus();
+};
+
+document.querySelector("#adminAccess").onclick = () => {
+  adminSignInRequested = true;
+  authMode("login");
+  document.querySelector("#loginEmail").value = "";
+  document.querySelector("#loginPass").value = "";
+  document.querySelector("#loginEmail").placeholder = "Enter administrator email address";
+  document.querySelector("#studentAccess").classList.remove("active");
+  document.querySelector("#adminAccess").classList.add("active");
+  document.querySelector("#authHead .eyebrow").textContent = "ADMINISTRATOR PORTAL";
+  document.querySelector("#loginEmail").focus();
+};
+
+// Ask for confirmation before ending the current session.
+document.querySelector("#logout").onclick = () => {
+  showModal("Log out of DocuFlow?", "Are you sure you want to log out? You will be returned to the sign-in screen.", async () => {
+    try {
+      await signOut(auth);
+      user = null;
+      adminSignInRequested = false;
+      document.querySelector("#portalView").classList.add("hidden");
+      document.querySelector("#authView").classList.remove("hidden");
+      document.querySelector("#loginForm").reset();
+      document.querySelector("#loginEmail").placeholder = "Enter your Gmail address";
+      document.querySelector("#studentAccess").classList.add("active");
+      document.querySelector("#adminAccess").classList.remove("active");
+      authMode("login");
+      toast("You have been signed out successfully.");
+    } catch (error) { showFirebaseError(error); }
+  }, "Yes, log out");
+};
+
+onAuthStateChanged(auth, async (firebaseUser) => {
+  if (!firebaseUser) return;
+  try {
+    if (!user || user.email !== firebaseUser.email) {
+      await enterFirebaseUser(firebaseUser);
+    }
+  } catch (error) {
+    adminSignInRequested = false;
+    showFirebaseError(error);
+  }
+});
+</script>
+
+</body>
+</html>
