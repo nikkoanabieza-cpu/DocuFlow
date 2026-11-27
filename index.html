@@ -424,7 +424,8 @@ import {
   sendPasswordResetEmail, signOut, onAuthStateChanged, updateProfile
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-apiKey: "AIzaSyCixB5xNFnZJ_pkTvYhxu6Ka9JZeZald-g",
+const firebaseConfig = {
+  apiKey: "AIzaSyCixB5xNFnZJ_pkTvYhxu6Ka9JZeZald-g",
   authDomain: "docuflow-b206f.firebaseapp.com",
   projectId: "docuflow-b206f",
   storageBucket: "docuflow-b206f.firebasestorage.app",
@@ -543,7 +544,7 @@ document.querySelector("#logout").onclick = () => {
       document.querySelector("#portalView").classList.add("hidden");
       document.querySelector("#authView").classList.remove("hidden");
       document.querySelector("#loginForm").reset();
-      document.querySelector("#loginEmail").placeholder =  "Enter your Gmail address";
+      document.querySelector("#loginEmail").placeholder = "Enter your Gmail address";
       document.querySelector("#studentAccess").classList.add("active");
       document.querySelector("#adminAccess").classList.remove("active");
       authMode("login");
