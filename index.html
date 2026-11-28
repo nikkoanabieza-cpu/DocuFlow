@@ -45,7 +45,7 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 }
 
 
-.message-list{display:grid;gap:10px}
+.df-inbox-search{margin:0 0 14px}.df-inbox-search input{width:100%;background:#101c32;border:1px solid var(--line);color:#eaf0ff;border-radius:11px;outline:none}.df-inbox-search input:focus{border-color:#7f9cff;box-shadow:0 0 0 4px #6487ff19}.df-inbox-search input::placeholder{color:#7183a5}.message-list{display:grid;gap:10px}
 .message-card{border:1px solid var(--line);background:#ffffff05;border-radius:12px;padding:14px}
 .message-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px}
 .message-top b{font-size:11px;color:#e3ebfc}.message-top small{font-size:9px;color:#7789aa}
@@ -97,7 +97,7 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
   <linearGradient id="dfText" x1="280" y1="130" x2="570" y2="180" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#BBD1FF"/><stop offset="1" stop-color="#56DFFF"/></linearGradient>
   <filter id="dfGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  </defs>
- <g class="df-emblem" transform="translate(20 😎">
+ <g class="df-emblem" transform="translate(20 0)">
   <path class="df-outline" d="M115 12H190C228 12 253 38 253 76V145C253 183 228 208 190 208H115V12Z" fill="none" stroke="url(#dfMetal)" stroke-width="13" stroke-linejoin="round"/>
   <path class="df-page" d="M130 55H183L207 79V164H130V55Z" fill="#10234A" stroke="url(#dfMetal)" stroke-width="7" stroke-linejoin="round"/>
   <path d="M183 55V80H207" fill="none" stroke="#EAF6FF" stroke-width="6" stroke-linejoin="round"/>
@@ -412,11 +412,42 @@ renderPage=function(){
  if(active==='inbox'&&role==='admin'){
   const linked=requests.filter(r=>(r.notes&&r.notes.trim())||(r.conversation&&r.conversation.length));
   const general=dfMessages.length;
-  const content=head('ADMINISTRATION','Student messages','General messages and notes attached to document requests. Reply directly to each student.')+
-  `<section class="panel"><div class="panel-head"><div><h3>Request messages</h3><p>${linked.length} request conversation(s)</p></div></div><div class="panel-body"><div class="message-list">${linked.length?linked.slice().reverse().map(r=>`<article class="message-card"><div class="message-top"><b>${dfEsc(r.student)} · ${dfEsc(r.ref)}</b><span class="pill">${dfEsc(r.status)}</span></div><p><b>${dfEsc(r.doc)}</b><br>${dfEsc(r.notes||'No original note')}<br><small>${(r.conversation||[]).length} replies</small></p><button class="btn primary" style="width:auto;margin-top:10px" data-detail="${dfEsc(r.ref)}">Open conversation ↗</button></article>`).join(''):'<div class="message-empty">No request notes or conversations yet.</div>'}</div></div></section>
-  <section class="panel" style="margin-top:16px"><div class="panel-head"><div><h3>General student messages</h3><p>${general} conversation(s)</p></div></div><div class="panel-body"><div class="message-list">${general?dfMessages.slice().reverse().map(dfThreadMarkup).join(''):'<div class="message-empty">No general messages yet.</div>'}</div></div></section>`;
+  const requestCards=linked.length?linked.slice().reverse().map(r=>{
+   const searchable=[r.student,r.studentEmail,r.ref,r.doc,r.notes,...(r.conversation||[]).map(x=>x.text)].join(' ');
+   return `<article class="message-card df-inbox-search-item" data-search="${dfEsc(searchable)}"><div class="message-top"><b>${dfEsc(r.student)} · ${dfEsc(r.ref)}</b><span class="pill">${dfEsc(r.status)}</span></div><p><b>${dfEsc(r.doc)}</b><br>${dfEsc(r.notes||'No original note')}<br><small>${(r.conversation||[]).length} replies</small></p><button class="btn primary" style="width:auto;margin-top:10px" data-detail="${dfEsc(r.ref)}">Open conversation ↗</button></article>`;
+  }).join(''):'<div class="message-empty">No request notes or conversations yet.</div>';
+  const generalCards=general?dfMessages.slice().reverse().map(m=>{
+   const searchable=[m.student,m.studentEmail,m.subject,m.text,...(m.replies||[]).map(x=>x.text)].join(' ');
+   return `<article class="df-inbox-search-item" data-search="${dfEsc(searchable)}">${dfThreadMarkup(m)}</article>`;
+  }).join(''):'<div class="message-empty">No general messages yet.</div>';
+  const content=head('ADMINISTRATION','Student messages','Search by student name, email, subject, message, or request reference.')+
+  `<div class="filter-row df-inbox-search"><input id="dfInboxSearch" type="search" placeholder="⌕  Search student, email, subject, or message…" autocomplete="off" style="flex:1;min-width:min(100%,280px);padding:13px 15px;font-size:11px"><span id="dfInboxSearchCount" style="color:var(--muted);font-size:10px;white-space:nowrap">${linked.length+general} conversation(s)</span></div>
+  <section class="panel"><div class="panel-head"><div><h3>Request messages</h3><p>${linked.length} request conversation(s)</p></div></div><div class="panel-body"><div class="message-list" id="dfRequestMessageList">${requestCards}</div></div></section>
+  <section class="panel" style="margin-top:16px"><div class="panel-head"><div><h3>General student messages</h3><p>${general} conversation(s)</p></div></div><div class="panel-body"><div class="message-list" id="dfGeneralMessageList">${generalCards}</div></div></section>`;
   $('#page').innerHTML=content+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Live inbox · Synced with Firestore</span></footer>`;
-  $('#crumb').textContent='Student messages';return;
+  $('#crumb').textContent='Student messages';
+  const searchInput=$('#dfInboxSearch');
+  searchInput.oninput=()=>{
+   const query=searchInput.value.trim().toLocaleLowerCase();
+   const items=$$('.df-inbox-search-item');
+   let visible=0;
+   items.forEach(item=>{
+    const match=(item.dataset.search||'').toLocaleLowerCase().includes(query);
+    item.classList.toggle('hidden',!match);
+    if(match)visible++;
+   });
+   ['dfRequestMessageList','dfGeneralMessageList'].forEach(id=>{
+    const list=document.getElementById(id);
+    if(!list)return;
+    let empty=list.querySelector('.df-search-empty');
+    const hasVisible=[...list.querySelectorAll('.df-inbox-search-item')].some(item=>!item.classList.contains('hidden'));
+    if(query&&!hasVisible){
+     if(!empty){empty=document.createElement('div');empty.className='message-empty df-search-empty';empty.textContent='No matching conversations found.';list.appendChild(empty)}
+    }else if(empty){empty.remove()}
+   });
+   $('#dfInboxSearchCount').textContent=query?`${visible} matching conversation(s)`:`${items.length} conversation(s)`;
+  };
+  return;
  }
  if(active==='requests'&&role==='student'){
   const oldHtml=dashboard; // retain the original request list rendering below
@@ -647,4 +678,4 @@ onAuthStateChanged(auth, async (firebaseUser) => {
 </script>
 
 </body>
-</html
+</html>
