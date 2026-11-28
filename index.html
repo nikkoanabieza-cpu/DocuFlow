@@ -97,7 +97,7 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
   <linearGradient id="dfText" x1="280" y1="130" x2="570" y2="180" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#BBD1FF"/><stop offset="1" stop-color="#56DFFF"/></linearGradient>
   <filter id="dfGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  </defs>
- <g class="df-emblem" transform="translate(20 8)">
+ <g class="df-emblem" transform="translate(20 😎">
   <path class="df-outline" d="M115 12H190C228 12 253 38 253 76V145C253 183 228 208 190 208H115V12Z" fill="none" stroke="url(#dfMetal)" stroke-width="13" stroke-linejoin="round"/>
   <path class="df-page" d="M130 55H183L207 79V164H130V55Z" fill="#10234A" stroke="url(#dfMetal)" stroke-width="7" stroke-linejoin="round"/>
   <path d="M183 55V80H207" fill="none" stroke="#EAF6FF" stroke-width="6" stroke-linejoin="round"/>
@@ -120,7 +120,7 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
  <form id="loginForm"><label class="field">Email address<input id="loginEmail" type="email" placeholder="Enter your Gmail address" required></label><label class="field">Password<div class="password"><input id="loginPass" type="password" placeholder="Enter your password" required><button class="show-pass" type="button" id="showPass">Show</button></div></label><div class="form-line"><label><input type="checkbox"> Keep me signed in</label><button class="link" type="button" data-auth="forgot">Forgot password?</button></div><button class="btn primary" type="submit">Sign in <span class="arrow">↗</span></button></form>
  <form id="signupForm" class="hidden"><label class="field">Full name<input id="newName" required placeholder="Your complete name"></label><label class="field">Student email<input id="newEmail" type="email" required placeholder="Enter your Gmail address"></label><label class="field">Password<input id="newPass" type="password" minlength="6" required placeholder="At least 6 characters"></label><button class="btn primary" type="submit">Create account <span class="arrow">↗</span></button></form>
  <form id="forgotForm" class="hidden"><label class="field">Email address<input id="resetEmail" type="email" required placeholder="Enter your Gmail address"></label><button class="btn primary" type="submit">Continue <span class="arrow">↗</span></button></form>
- <div class="auth-bottom" id="authSwitch">New to DocuFlow? <button type="button" data-auth="signup">Create an account</button></div><div class="auth-role-switch"><span>Sign in as</span><button type="button" id="studentAccess" class="active">Student</button></div><div class="admin-access-bottom"><button type="button" id="adminAccess">Administrator access <span aria-hidden="true">↗</span></button><small>For authorized school staff only</small></div><p class="disclaimer">Preview environment · Demo accounts saved in this browser</p></div></div>
+ <div class="auth-bottom" id="authSwitch">New to DocuFlow? <button type="button" data-auth="signup">Create an account</button></div><div class="auth-role-switch"><span>Sign in as</span><button type="button" id="studentAccess" class="active">Student</button></div><div class="admin-access-bottom"><button type="button" id="adminAccess">Administrator access <span aria-hidden="true">↗</span></button><small>For authorized school staff only</small></div><p class="disclaimer">Connected to DocuFlow cloud services</p></div></div>
 </section>
 <section class="portal hidden" id="portalView"><aside class="sidebar" id="sidebar"><div class="brand"><svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="brandVec" x1="8" y1="7" x2="56" y2="58"><stop stop-color="#AFC5FF"/><stop offset="1" stop-color="#43D8F0"/></linearGradient></defs><path d="M13 7H35C49 7 57 16 57 31V54H13V7Z" fill="none" stroke="url(#brandVec)" stroke-width="5" stroke-linejoin="round"/><path d="M23 19H37L44 26V44H23V19Z" fill="#14264A" stroke="#AFC5FF" stroke-width="2.5"/><path d="M37 19V26H44M28 31H39M28 36H39" stroke="#57DDF0" stroke-width="2.5" stroke-linecap="round"/><path d="M8 45C17 57 38 57 51 43" fill="none" stroke="#43D8F0" stroke-width="3" stroke-linecap="round"/></svg><span>DocuFlow<small>DOCUMENT PORTAL</small></span></div><div class="nav-caption">WORKSPACE</div><nav class="nav" id="nav"></nav><div class="side-bottom"><div class="tip"><b>✦ Need a hand?</b><p>Keep your request reference number handy when contacting the Registrar's Office.</p></div><div class="user-row"><span class="avatar" id="sideAvatar">AS</span><span><b id="sideName">Alex Student</b><small id="sideRole">Student account</small></span></div><button class="logout" id="logout">↪ &nbsp; Log out</button></div></aside><main class="main"><header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">Workspace &nbsp; / &nbsp; <b id="crumb">Overview</b></div><div class="top-right"><span class="date" id="dateText"></span><span class="avatar" id="topAvatar">AS</span></div></header><div class="page" id="page"></div></main></section>
 </div>
@@ -138,7 +138,10 @@ const demoSeedRequests=[
 {ref:'DF-2026-0131',student:'Jamie Cruz',doc:'Transcript of Records (TOR)',date:'Nov 18, 2026',status:'Completed',purpose:'Further studies',copies:1,notes:'',studentEmail:'jamie@demo.com'}];
 let requests=[];
 try{requests=JSON.parse(localStorage.getItem('docuflow_demo_requests')||'null')||demoSeedRequests}catch(e){requests=demoSeedRequests}
-function saveDfRequests(){try{localStorage.setItem('docuflow_demo_requests',JSON.stringify(requests))}catch(e){toast('Could not save demo request in this browser.','bad')}}
+function saveDfRequests(){
+ try{localStorage.setItem('docuflow_demo_requests',JSON.stringify(requests))}catch(e){toast('Could not save request cache in this browser.','bad')}
+ if(window.dfFirestore?.saveRequests)window.dfFirestore.saveRequests(requests).catch(e=>toast('Cloud request sync failed: '+(e.message||'check Firestore rules'),'bad'));
+}
 const demoSeedStudents=[{name:'Alex Student',email:'student@demo.com'},{name:'Jamie Cruz',email:'jamie@demo.com'},{name:'Taylor Reyes',email:'taylor@demo.com'}];
 let students=[];
 try{students=JSON.parse(localStorage.getItem('docuflow_demo_students')||'null')||demoSeedStudents}catch(e){students=demoSeedStudents}
@@ -189,7 +192,7 @@ function newRequest(index=0){return head('DOCUMENT SERVICES','New document reque
 function requestsPage(){let mine=role==='admin'?requests:requests.filter(r=>(r.studentEmail||'').toLowerCase()===user.email.toLowerCase() || (!r.studentEmail&&r.student===user.name));return head(role==='admin'?'ADMINISTRATION':'MY WORKSPACE',role==='admin'?'Manage requests':'My requests',role==='admin'?'Review requests and update their demo status.':'Track the progress of your submitted document requests.')+`<div class="filter-row"><input id="searchReq" placeholder="Search reference or document…"><select id="statusFilter"><option value="">All statuses</option><option>Pending</option><option>Processing</option><option>Completed</option><option>Rejected</option></select></div><div id="requestTable">${tablePanel('Request history',`${mine.length} request(s)`,tableRows(mine,role==='admin'))}</div>`}
 function studentsPage(){return head('ADMINISTRATION','Student directory','Sample student accounts in this prototype.')+`<section class="panel"><div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>EMAIL</th><th>ACCOUNT TYPE</th></tr></thead><tbody>${students.map(s=>`<tr><td class="ref">${s.name}</td><td>${s.email}</td><td>Student</td></tr>`).join('')}</tbody></table></div></section>`}
 function profilePage(){return head('ACCOUNT','My profile','Your demo account information.')+`<div class="profile-box"><section class="panel profile-summary"><div class="avatar">${initials(user.name)}</div><h3>${user.name}</h3><p>${role==='admin'?'Administrator':'Student account'}</p></section><section class="panel"><div class="panel-head"><h3>Personal information</h3></div><div class="panel-body"><label class="field">Full name<input value="${user.name}" readonly></label><label class="field">Email address<input value="${user.email}" readonly></label><label class="field">Account role<input value="${role==='admin'?'Administrator':'Student'}" readonly></label><p style="color:#7184a6;font-size:9px">Profile editing will be available after backend integration.</p></div></section></div>`}
-function renderPage(){let html=active==='dashboard'?dashboard():active==='catalog'?catalogPage():active==='new'?newRequest():active==='requests'||active==='manage'?requestsPage():active==='students'?studentsPage():profilePage();$('#page').innerHTML=html+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Preview environment · Demo accounts saved in this browser</span></footer>`;$('#crumb').textContent=({dashboard:'Overview',catalog:'Document catalog',new:'New request',requests:'My requests',manage:'Manage requests',students:'Students',profile:'Profile'})[active]||'Overview';if($('#requestForm'))$('#requestForm').onsubmit=submitRequest;if($('#searchReq')){let filter=()=>{let q=$('#searchReq').value.toLowerCase(),s=$('#statusFilter').value;let mine=role==='admin'?requests:requests.filter(r=>(r.studentEmail||'').toLowerCase()===user.email.toLowerCase() || (!r.studentEmail&&r.student===user.name));let list=mine.filter(r=>(r.ref+r.doc+(r.student||'')).toLowerCase().includes(q)&&(!s||r.status===s));$('#requestTable').innerHTML=tablePanel('Request history',`${list.length} matching request(s)`,tableRows(list,role==='admin'))};$('#searchReq').oninput=filter;$('#statusFilter').onchange=filter}}
+function renderPage(){let html=active==='dashboard'?dashboard():active==='catalog'?catalogPage():active==='new'?newRequest():active==='requests'||active==='manage'?requestsPage():active==='students'?studentsPage():profilePage();$('#page').innerHTML=html+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Connected to DocuFlow cloud services</span></footer>`;$('#crumb').textContent=({dashboard:'Overview',catalog:'Document catalog',new:'New request',requests:'My requests',manage:'Manage requests',students:'Students',profile:'Profile'})[active]||'Overview';if($('#requestForm'))$('#requestForm').onsubmit=submitRequest;if($('#searchReq')){let filter=()=>{let q=$('#searchReq').value.toLowerCase(),s=$('#statusFilter').value;let mine=role==='admin'?requests:requests.filter(r=>(r.studentEmail||'').toLowerCase()===user.email.toLowerCase() || (!r.studentEmail&&r.student===user.name));let list=mine.filter(r=>(r.ref+r.doc+(r.student||'')).toLowerCase().includes(q)&&(!s||r.status===s));$('#requestTable').innerHTML=tablePanel('Request history',`${list.length} matching request(s)`,tableRows(list,role==='admin'))};$('#searchReq').oninput=filter;$('#statusFilter').onchange=filter}}
 function submitRequest(e){e.preventDefault();let d=docs[Number($('#docType').value)];let r={ref:'DF-2026-'+String(Math.floor(1500+Math.random()*8000)),student:user.name,doc:d[1],date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),status:'Pending'};requests.unshift(r);toast('Demo request submitted. Reference: '+r.ref);go('requests')}
 document.addEventListener('click',e=>{let b=e.target.closest('[data-request]');if(b)go('new'),setTimeout(()=>{$('#docType').value=b.dataset.request},0);let d=e.target.closest('[data-detail]');if(d){let r=requests.find(x=>x.ref===d.dataset.detail);if(role==='admin'){let next={Pending:'Processing',Processing:'Completed',Completed:'Completed',Rejected:'Rejected'}[r.status];showModal('Update request status',`Change ${r.ref} from ${r.status} to ${next}?`,()=>{r.status=next;saveDfRequests();toast('Request status updated.');renderPage()},'Update status')}else toast(`${r.ref} · ${r.doc} · ${r.status}`)}});
 function showModal(title,text,action,label){$('#modalTitle').textContent=title;$('#modalText').textContent=text;$('#modalOk').textContent=label||'Continue';$('#modalBg').classList.remove('hidden');$('#modalOk').onclick=()=>{ $('#modalBg').classList.add('hidden');action()}}
@@ -203,7 +206,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#modalBg').class
 /* DocuFlow usability fixes: student/admin separation + persistent demo inbox */
 let dfMessages=[];
 try{dfMessages=JSON.parse(localStorage.getItem('docuflow_demo_messages')||'[]')}catch(e){dfMessages=[]}
-function saveDfMessages(){try{localStorage.setItem('docuflow_demo_messages',JSON.stringify(dfMessages))}catch(e){toast('Could not save messages in this browser.','bad')}}
+function saveDfMessages(){
+ try{localStorage.setItem('docuflow_demo_messages',JSON.stringify(dfMessages))}catch(e){toast('Could not save message cache in this browser.','bad')}
+ if(window.dfFirestore?.saveMessages)window.dfFirestore.saveMessages(dfMessages).catch(e=>toast('Cloud message sync failed: '+(e.message||'check Firestore rules'),'bad'));
+}
+window.dfSetRequestsFromCloud=function(rows){requests=Array.isArray(rows)?rows:[];if(user&&$('#portalView')&&!$('#portalView').classList.contains('hidden'))renderPage()};
+window.dfSetMessagesFromCloud=function(rows){dfMessages=Array.isArray(rows)?rows:[];if(user&&$('#portalView')&&!$('#portalView').classList.contains('hidden'))renderPage()};
 function dfEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function dfMessageCard(m){
  const date=new Date(m.time).toLocaleString();
@@ -233,7 +241,7 @@ renderPage=function(){
    let content=head('STUDENT SUPPORT','Contact the Registrar / Admin','Send a message to the administrator. Your demo messages are saved in this browser.')+
    `<section class="panel" style="max-width:850px"><div class="panel-head"><div><h3>Send a message</h3><p>Only your student account can start a message.</p></div></div><div class="panel-body"><form id="studentMessageForm" class="message-form"><label class="field">Subject<input id="messageSubject" required maxlength="90" placeholder="e.g. Question about my document request"></label><label class="field">Message<textarea id="messageText" required maxlength="1500" placeholder="Write your message to the Registrar or administrator…"></textarea></label><div style="display:flex;justify-content:flex-end"><button class="btn primary" type="submit" style="width:auto">Send message ↗</button></div></form></div></section>
    <section class="panel" style="max-width:850px;margin-top:15px"><div class="panel-head"><div><h3>Message history</h3><p>Your messages and administrator replies</p></div></div><div class="panel-body"><div class="message-list">${mine.length?mine.slice().reverse().map(dfMessageCard).join(''):'<div class="message-empty">You have not sent any messages yet.</div>'}</div></div></section>`;
-   $('#page').innerHTML=content+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Demo messages are stored locally in this browser</span></footer>`;
+   $('#page').innerHTML=content+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Messages sync securely with Firestore</span></footer>`;
    $('#crumb').textContent='Contact admin';
    $('#studentMessageForm').onsubmit=e=>{e.preventDefault();let m={id:'MSG-'+Date.now(),student:user.name,studentEmail:user.email,from:user.name,fromRole:'Student',subject:$('#messageSubject').value.trim(),text:$('#messageText').value.trim(),time:new Date().toISOString(),reply:''};if(!m.text)return;dfMessages.push(m);saveDfMessages();toast('Message sent to the admin inbox.');renderPage()};
    return;
@@ -251,11 +259,12 @@ submitRequest=function(e){
  e.preventDefault();
  let d=docs[Number($('#docType').value)];
  let r={
-  ref:'DF-2026-'+String(Math.floor(1500+Math.random()*8000)),
+  ref:'DF-2026-'+Date.now()+'-'+Math.floor(Math.random()*1000),
+  ownerUid:window.dfFirestore?.uid||'',
   student:user.name,studentEmail:user.email,doc:d[1],
   date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),
   status:'Pending',purpose:$('#purpose').value,
-  copies:Number($('#copies').value),notes:$('#notes').value.trim()
+  copies:Number($('#copies').value),notes:$('#notes').value.trim(),conversation:[]
  };
  requests.unshift(r);saveDfRequests();
  toast('Demo request submitted. Admin can view your request details. Reference: '+r.ref);
@@ -290,7 +299,7 @@ document.addEventListener('click',e=>{
   `Purpose: ${r.purpose||'Not specified'}`,
   `Number of copies: ${r.copies||1}`,
   `Additional notes: ${r.notes||'No additional notes'}`
- ].join('\\n');
+ ].join('\n');
  if(role==='admin'){
    const next={Pending:'Processing',Processing:'Completed',Completed:'Completed',Rejected:'Rejected'}[r.status]||r.status;
    showModal('Request details',info+`\\n\\nAdmin action: ${r.status==='Completed'?'Already completed':`Update status to ${next}`}`,()=>{
@@ -331,15 +340,15 @@ renderPage=function(){
    const content=head('STUDENT SUPPORT','Contact the Registrar / Admin','Send a message and continue the conversation here. The administrator can reply to you, and you can reply back.')+
    `<section class="panel" style="max-width:850px"><div class="panel-head"><div><h3>New message</h3><p>Start a conversation with the administrator.</p></div></div><div class="panel-body"><form id="studentMessageForm" class="message-form"><label class="field">Subject<input id="messageSubject" required maxlength="90" placeholder="e.g. Question about my document request"></label><label class="field">Message<textarea id="messageText" required maxlength="1500" placeholder="Write your message…"></textarea></label><div style="display:flex;justify-content:flex-end"><button class="btn primary" type="submit" style="width:auto">Send message ↗</button></div></form></div></section>
    <section class="panel" style="max-width:850px;margin-top:15px"><div class="panel-head"><div><h3>Your conversations</h3><p>${mine.length} conversation(s) · You can reply to every admin response</p></div></div><div class="panel-body"><div class="message-list">${mine.length?mine.slice().reverse().map(dfThreadMarkup).join(''):'<div class="message-empty">No conversations yet. Send your first message above.</div>'}</div></div></section>`;
-   $('#page').innerHTML=content+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Demo inbox · Same browser storage</span></footer>`;
+   $('#page').innerHTML=content+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Live inbox · Synced with Firestore</span></footer>`;
    $('#crumb').textContent='Contact admin';
-   $('#studentMessageForm').onsubmit=e=>{e.preventDefault();let text=$('#messageText').value.trim();if(!text)return;dfMessages.push({id:'MSG-'+Date.now(),student:user.name,studentEmail:user.email,from:user.name,fromRole:'Student',subject:$('#messageSubject').value.trim(),text,time:new Date().toISOString(),replies:[]});saveDfMessages();toast('Message sent. You can follow the admin reply here.');renderPage()};
+   $('#studentMessageForm').onsubmit=e=>{e.preventDefault();let text=$('#messageText').value.trim();if(!text)return;dfMessages.push({id:'MSG-'+Date.now()+'-'+Math.floor(Math.random()*1000),ownerUid:window.dfFirestore?.uid||'',student:user.name,studentEmail:user.email,from:user.name,fromRole:'Student',subject:$('#messageSubject').value.trim(),text,time:new Date().toISOString(),replies:[]});saveDfMessages();toast('Message sent. You can follow the admin reply here.');renderPage()};
    return;
  }
  if(active==='inbox'&&role==='admin'){
    const content=head('ADMINISTRATION','Student messages','Reply to students here. Every conversation supports replies from both sides.')+
    `<section class="panel"><div class="panel-head"><div><h3>Student inbox</h3><p>${dfMessages.length} conversation(s) · Reply directly to the student</p></div></div><div class="panel-body"><div class="message-list">${dfMessages.length?dfMessages.slice().reverse().map(dfThreadMarkup).join(''):'<div class="message-empty">No student messages yet.</div>'}</div></div></section>`;
-   $('#page').innerHTML=content+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Demo inbox · Same browser storage</span></footer>`;
+   $('#page').innerHTML=content+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Live inbox · Synced with Firestore</span></footer>`;
    $('#crumb').textContent='Student messages';return;
  }
  dfBaseRenderPage();
@@ -353,7 +362,7 @@ document.addEventListener('submit',e=>{
  const text=input?.value.trim();
  if(!m||!text)return;
  if(!Array.isArray(m.replies))m.replies=m.reply?[{from:'Administrator',fromRole:'Admin',text:m.reply,time:m.replyTime||m.time}]:[];
- m.replies.push({from:role==='admin'?'Administrator':user.name,fromRole:role==='admin'?'Admin':'Student',text,time:new Date().toISOString()});
+ m.replies.push({from:role==='admin'?'Administrator':user.name,fromRole:role==='admin'?'Admin':'Student',senderUid:window.dfFirestore?.uid||'',text,time:new Date().toISOString()});
  saveDfMessages();
  toast(role==='admin'?'Reply sent to student.':'Reply sent to administrator.');
  renderPage();
@@ -384,7 +393,7 @@ function dfOpenRequestThread(ref){
  document.getElementById('dfCloseThread').onclick=()=>overlay.classList.add('hidden');
  document.getElementById('dfRequestThreadForm').onsubmit=e=>{
   e.preventDefault();const text=document.getElementById('dfRequestThreadText').value.trim();if(!text)return;
-  r.conversation.push({from:isAdmin?'Administrator':user.name,fromRole:isAdmin?'Admin':'Student',text,time:new Date().toISOString()});
+  r.conversation.push({from:isAdmin?'Administrator':user.name,fromRole:isAdmin?'Admin':'Student',senderUid:window.dfFirestore?.uid||'',text,time:new Date().toISOString()});
   saveDfRequests();
   toast(isAdmin?'Reply sent to the student.':'Reply sent to the administrator.');
   dfOpenRequestThread(ref);
@@ -406,7 +415,7 @@ renderPage=function(){
   const content=head('ADMINISTRATION','Student messages','General messages and notes attached to document requests. Reply directly to each student.')+
   `<section class="panel"><div class="panel-head"><div><h3>Request messages</h3><p>${linked.length} request conversation(s)</p></div></div><div class="panel-body"><div class="message-list">${linked.length?linked.slice().reverse().map(r=>`<article class="message-card"><div class="message-top"><b>${dfEsc(r.student)} · ${dfEsc(r.ref)}</b><span class="pill">${dfEsc(r.status)}</span></div><p><b>${dfEsc(r.doc)}</b><br>${dfEsc(r.notes||'No original note')}<br><small>${(r.conversation||[]).length} replies</small></p><button class="btn primary" style="width:auto;margin-top:10px" data-detail="${dfEsc(r.ref)}">Open conversation ↗</button></article>`).join(''):'<div class="message-empty">No request notes or conversations yet.</div>'}</div></div></section>
   <section class="panel" style="margin-top:16px"><div class="panel-head"><div><h3>General student messages</h3><p>${general} conversation(s)</p></div></div><div class="panel-body"><div class="message-list">${general?dfMessages.slice().reverse().map(dfThreadMarkup).join(''):'<div class="message-empty">No general messages yet.</div>'}</div></div></section>`;
-  $('#page').innerHTML=content+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Demo inbox · Same browser storage</span></footer>`;
+  $('#page').innerHTML=content+`<footer class="page-footer"><span>© 2026 DocuFlow</span><span>Live inbox · Synced with Firestore</span></footer>`;
   $('#crumb').textContent='Student messages';return;
  }
  if(active==='requests'&&role==='student'){
@@ -423,18 +432,91 @@ import {
   getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   sendPasswordResetEmail, signOut, onAuthStateChanged, updateProfile
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {
+  getFirestore, collection, doc, setDoc, onSnapshot, query, where,
+  serverTimestamp, getDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCixB5xNFnZJ_pkTvYhxu6Ka9JZeZald-g",
-  authDomain: "docuflow-b206f.firebaseapp.com",
-  projectId: "docuflow-b206f",
-  storageBucket: "docuflow-b206f.firebasestorage.app",
-  messagingSenderId: "214319726264",
-  appId: "1:214319726264:web:5f19a6c26cc29bdf9bbe4d"
+  apiKey: "AIzaSyDNqTNE0Idr1cR0ONn7k48PXNzZb3DLL0g",
+  authDomain: "docuflow-648d7.firebaseapp.com",
+  projectId: "docuflow-648d7",
+  storageBucket: "docuflow-648d7.firebasestorage.app",
+  messagingSenderId: "267847980144",
+  appId: "1:267847980144:web:29a4ec32f673441987d0b5"
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 let adminSignInRequested = false;
+let stopRequestListener = null;
+let stopMessageListener = null;
+let activeUid = null;
+
+function startDocuFlowCloudSync(firebaseUser, isAdmin) {
+  if (stopRequestListener) stopRequestListener();
+  if (stopMessageListener) stopMessageListener();
+  const uid = firebaseUser.uid;
+  activeUid = uid;
+
+  // Only persist records belonging to this signed-in account. Never upload demo seed rows.
+  window.dfFirestore = {
+    uid,
+    saveRequests: async (rows) => {
+      const mine = (rows || []).filter(row =>
+        row && row.ref && (
+          isAdmin ? Boolean(row.ownerUid) :
+          (row.ownerUid === uid || (!row.ownerUid && String(row.studentEmail || '').toLowerCase() === String(firebaseUser.email || '').toLowerCase()))
+        )
+      );
+      for (const row of mine) {
+        await setDoc(doc(db, 'requests', String(row.ref)), {
+          ...row,
+          ownerUid: row.ownerUid || uid,
+          studentEmail: row.studentEmail || firebaseUser.email,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      }
+    },
+    saveMessages: async (rows) => {
+      const mine = (rows || []).filter(row =>
+        row && row.id && (
+          isAdmin ? Boolean(row.ownerUid) :
+          (row.ownerUid === uid || (!row.ownerUid && String(row.studentEmail || '').toLowerCase() === String(firebaseUser.email || '').toLowerCase()))
+        )
+      );
+      for (const row of mine) {
+        await setDoc(doc(db, 'messages', String(row.id)), {
+          ...row,
+          ownerUid: row.ownerUid || uid,
+          studentEmail: row.studentEmail || firebaseUser.email,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      }
+    }
+  };
+
+  const requestsRef = collection(db, 'requests');
+  const messagesRef = collection(db, 'messages');
+  const requestsQuery = isAdmin ? requestsRef : query(requestsRef, where('ownerUid', '==', uid));
+  const messagesQuery = isAdmin ? messagesRef : query(messagesRef, where('ownerUid', '==', uid));
+
+  stopRequestListener = onSnapshot(requestsQuery, snapshot => {
+    const rows = snapshot.docs.filter(item => item.data().setup !== 'initialized').map(item => ({ ...item.data(), ref: item.id }));
+    window.dfSetRequestsFromCloud?.(rows);
+  }, error => toast('Firestore requests: ' + error.message, 'bad'));
+
+  stopMessageListener = onSnapshot(messagesQuery, snapshot => {
+    const rows = snapshot.docs.filter(item => item.data().setup !== 'initialized').map(item => ({ ...item.data(), id: item.id }));
+    window.dfSetMessagesFromCloud?.(rows);
+  }, error => toast('Firestore messages: ' + error.message, 'bad'));
+}
+
+async function isAuthorizedAdmin(firebaseUser) {
+  // Admin membership is managed manually by the project owner in Firestore.
+  const adminDoc = await getDoc(doc(db, 'admins', firebaseUser.uid));
+  return adminDoc.exists();
+}
 
 function firebaseMessage(error) {
   const messages = {
@@ -449,24 +531,21 @@ function firebaseMessage(error) {
     "auth/operation-not-allowed": "Email/Password sign-in is not enabled in Firebase Authentication.",
     "auth/invalid-action-code": "This password reset link is invalid or has expired. Request a new one."
   };
-  return messages[error.code] || "Authentication error: " + (error.message || error.code);
+  return messages[error.code] || error.message || "Authentication error. Please try again.";
 }
 function showFirebaseError(error) { toast(firebaseMessage(error), "bad"); }
 
 async function enterFirebaseUser(firebaseUser) {
-  const token = await firebaseUser.getIdTokenResult(true);
-  const isAdmin = token.claims.admin === true;
+  const isAdmin = await isAuthorizedAdmin(firebaseUser);
   if (adminSignInRequested && !isAdmin) {
     await signOut(auth);
-    throw new Error("This account is not authorized for administrator access.");
-  }
-  if (!adminSignInRequested && isAdmin) {
-    // Admin accounts may still sign in through the regular form, but always receive the admin dashboard.
+    throw new Error("This account is not registered for administrator access.");
   }
   const displayName = firebaseUser.displayName || (isAdmin ? "DocuFlow Administrator" : "Student");
+  startDocuFlowCloudSync(firebaseUser, isAdmin);
   enter(displayName, firebaseUser.email, isAdmin ? "admin" : "student");
   const notice = document.querySelector(".disclaimer");
-  if (notice) notice.textContent = "Connected to Firebase Authentication";
+  if (notice) notice.textContent = "Connected to Firebase Authentication and Firestore";
   adminSignInRequested = false;
 }
 
@@ -533,10 +612,14 @@ document.querySelector("#adminAccess").onclick = () => {
   document.querySelector("#loginEmail").focus();
 };
 
-// Ask for confirmation before ending the current session.
 document.querySelector("#logout").onclick = () => {
   showModal("Log out of DocuFlow?", "Are you sure you want to log out? You will be returned to the sign-in screen.", async () => {
     try {
+      if (stopRequestListener) stopRequestListener();
+      if (stopMessageListener) stopMessageListener();
+      stopRequestListener = stopMessageListener = null;
+      window.dfFirestore = null;
+      activeUid = null;
       await signOut(auth);
       user = null;
       adminSignInRequested = false;
@@ -553,11 +636,9 @@ document.querySelector("#logout").onclick = () => {
 };
 
 onAuthStateChanged(auth, async (firebaseUser) => {
-  if (!firebaseUser) return;
+  if (!firebaseUser || activeUid === firebaseUser.uid) return;
   try {
-    if (!user || user.email !== firebaseUser.email) {
-      await enterFirebaseUser(firebaseUser);
-    }
+    await enterFirebaseUser(firebaseUser);
   } catch (error) {
     adminSignInRequested = false;
     showFirebaseError(error);
@@ -566,4 +647,4 @@ onAuthStateChanged(auth, async (firebaseUser) => {
 </script>
 
 </body>
-</html>
+</html
