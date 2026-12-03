@@ -86,6 +86,32 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 #dfRequestThreadModal textarea{min-height:90px}
 #dfRequestThreadModal .message-reply p{white-space:pre-wrap;overflow-wrap:anywhere}
 
+.directory-search{width:100%;max-width:420px;background:#101c32;border:1px solid var(--line);color:#eaf0ff;border-radius:10px;padding:12px 14px;font-size:11px;outline:none}.directory-search:focus{border-color:#7f9cff;box-shadow:0 0 0 4px #6487ff19}.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.about-card{padding:18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#152440,#101a30)}.about-card h3{font:700 13px Manrope;margin:0 0 8px}.about-card p{color:#91a1bf;font-size:11px;line-height:1.8;margin:0}@media(max-width:680px){.about-grid{grid-template-columns:1fr}}\n
+.public-about-trigger{position:absolute;z-index:4;top:38px;right:clamp(24px,5vw,72px);display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid #8caeff55;border-radius:999px;background:#13284bc9;color:#dceaff;font:700 11px 'DM Sans',sans-serif;letter-spacing:.25px;cursor:pointer;box-shadow:0 8px 28px #02081755;backdrop-filter:blur(12px);transition:.2s}
+.public-about-trigger span{color:#5de4ff;font-size:14px}
+.public-about-trigger:hover{transform:translateY(-2px);border-color:#5de4ff;background:#1a3764}
+.public-about-overlay{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:22px;background:#030817d9;backdrop-filter:blur(12px)}
+.public-about-overlay.open{display:flex}
+.public-about-panel{position:relative;width:min(760px,100%);max-height:min(86vh,850px);overflow:auto;padding:clamp(24px,5vw,42px);border:1px solid #91b4ff42;border-radius:24px;background:radial-gradient(circle at 90% 0%,#254b83 0,transparent 38%),linear-gradient(145deg,#142746,#09152a);box-shadow:0 28px 100px #000b;color:#eef5ff}
+.public-about-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border:1px solid #9dbbff44;border-radius:50%;background:#ffffff0b;color:#eaf3ff;font-size:22px;cursor:pointer}
+.public-about-kicker{color:#60e3ff;font-size:9px;font-weight:800;letter-spacing:2.5px}
+.public-about-panel h2{max-width:580px;margin:12px 48px 12px 0;font:800 clamp(27px,5vw,42px)/1.12 Manrope,sans-serif;letter-spacing:-1.5px}
+.public-about-panel h2 em{font-style:normal;color:#62ddff}
+.public-about-lead{max-width:650px;color:#b8c8e3;font-size:13px;line-height:1.9;margin:0 0 24px}
+.public-about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.public-about-card{padding:17px;border:1px solid #9bb9f52c;border-radius:15px;background:#ffffff09}
+.public-about-card h3{margin:0 0 7px;font:700 13px Manrope,sans-serif;color:#f2f7ff}
+.public-about-card p{margin:0;color:#aebfdb;font-size:11px;line-height:1.85}
+.public-about-footer{margin-top:22px;padding-top:16px;border-top:1px solid #9bb9f526;color:#8197ba;font-size:10px;line-height:1.7}
+@media(max-width:680px){.public-about-trigger{top:26px;right:20px;padding:9px 12px;font-size:10px}.public-about-panel{border-radius:18px}.public-about-grid{grid-template-columns:1fr}.public-about-overlay{padding:12px}}
+
+
+.mobile-public-about-trigger{display:none}
+@media(max-width:680px){
+ .mobile-public-about-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;margin:0 0 20px;padding:9px 13px;border:1px solid #8caeff55;border-radius:999px;background:#13284bc9;color:#dceaff;font:700 11px 'DM Sans',sans-serif;cursor:pointer}
+ .mobile-public-about-trigger:active{background:#1a3764}
+}
+
 </style>
 </head>
 <body>
@@ -115,18 +141,53 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 <div class="intro-bar"><i></i></div></div>
 <div class="app">
 <section class="auth" id="authView">
- <div class="hero"><div class="brand"><svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 7H35C49 7 57 16 57 31V54H13V7Z" fill="none" stroke="#8EA8FF" stroke-width="5"/><path d="M23 19H37L44 26V44H23V19Z" fill="#14264A" stroke="#AFC5FF" stroke-width="2.5"/><path d="M28 31H39M28 36H39" stroke="#43D8F0" stroke-width="2.5" stroke-linecap="round"/></svg><span>DocuFlow<small>SCHOOL DOCUMENT PORTAL</small></span></div><div class="hero-copy"><span class="eyebrow">LESS PAPERWORK. MORE POSSIBILITIES.</span><h2>Your campus,<br><em>one step simpler.</em></h2><p>Request the documents you need, follow every update, and keep your academic paperwork organized — all in one place.</p></div><div class="hero-foot">A better way to move forward. <span>✦</span></div></div>
- <div class="auth-side"><div class="auth-card"><div class="mobile-brand brand"><svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="brandVec" x1="8" y1="7" x2="56" y2="58"><stop stop-color="#AFC5FF"/><stop offset="1" stop-color="#43D8F0"/></linearGradient></defs><path d="M13 7H35C49 7 57 16 57 31V54H13V7Z" fill="none" stroke="url(#brandVec)" stroke-width="5" stroke-linejoin="round"/><path d="M23 19H37L44 26V44H23V19Z" fill="#14264A" stroke="#AFC5FF" stroke-width="2.5"/><path d="M37 19V26H44M28 31H39M28 36H39" stroke="#57DDF0" stroke-width="2.5" stroke-linecap="round"/><path d="M8 45C17 57 38 57 51 43" fill="none" stroke="#43D8F0" stroke-width="3" stroke-linecap="round"/></svg><span>DocuFlow<small>SCHOOL DOCUMENT PORTAL</small></span></div><div id="authHead"><span class="eyebrow">STUDENT PORTAL</span><h3>Welcome back.</h3><p class="sub">Sign in to access your document workspace.</p></div>
- <form id="loginForm"><label class="field">Email address<input id="loginEmail" type="email" placeholder="Enter your Gmail address" required></label><label class="field">Password<div class="password"><input id="loginPass" type="password" placeholder="Enter your password" required><button class="show-pass" type="button" id="showPass">Show</button></div></label><div class="form-line"><label><input type="checkbox"> Keep me signed in</label><button class="link" type="button" data-auth="forgot">Forgot password?</button></div><button class="btn primary" type="submit">Sign in <span class="arrow">↗</span></button></form>
- <form id="signupForm" class="hidden"><label class="field">Full name<input id="newName" required placeholder="Your complete name"></label><label class="field">Student email<input id="newEmail" type="email" required placeholder="Enter your Gmail address"></label><label class="field">Password<input id="newPass" type="password" minlength="6" required placeholder="At least 6 characters"></label><button class="btn primary" type="submit">Create account <span class="arrow">↗</span></button></form>
+ <div class="hero"><button class="public-about-trigger" id="publicAboutOpen" type="button"><span>✦</span> About DocuFlow</button><div class="brand"><svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 7H35C49 7 57 16 57 31V54H13V7Z" fill="none" stroke="#8EA8FF" stroke-width="5"/><path d="M23 19H37L44 26V44H23V19Z" fill="#14264A" stroke="#AFC5FF" stroke-width="2.5"/><path d="M28 31H39M28 36H39" stroke="#43D8F0" stroke-width="2.5" stroke-linecap="round"/></svg><span>DocuFlow<small>SCHOOL DOCUMENT PORTAL</small></span></div><div class="hero-copy"><span class="eyebrow">LESS PAPERWORK. MORE POSSIBILITIES.</span><h2>Your campus,<br><em>one step simpler.</em></h2><p>Request the documents you need, follow every update, and keep your academic paperwork organized — all in one place.</p></div><div class="hero-foot">A better way to move forward. <span>✦</span></div></div>
+ <div class="auth-side"><div class="auth-card"><button class="mobile-public-about-trigger" id="mobilePublicAboutOpen" type="button">✦ About DocuFlow</button><div class="mobile-brand brand"><svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="brandVec" x1="8" y1="7" x2="56" y2="58"><stop stop-color="#AFC5FF"/><stop offset="1" stop-color="#43D8F0"/></linearGradient></defs><path d="M13 7H35C49 7 57 16 57 31V54H13V7Z" fill="none" stroke="url(#brandVec)" stroke-width="5" stroke-linejoin="round"/><path d="M23 19H37L44 26V44H23V19Z" fill="#14264A" stroke="#AFC5FF" stroke-width="2.5"/><path d="M37 19V26H44M28 31H39M28 36H39" stroke="#57DDF0" stroke-width="2.5" stroke-linecap="round"/><path d="M8 45C17 57 38 57 51 43" fill="none" stroke="#43D8F0" stroke-width="3" stroke-linecap="round"/></svg><span>DocuFlow<small>SCHOOL DOCUMENT PORTAL</small></span></div><div id="authHead"><span class="eyebrow">STUDENT PORTAL</span><h3>Welcome back.</h3><p class="sub">Sign in to access your document workspace.</p></div>
+ <form id="loginForm"><label class="field">Student ID<input id="loginStudentId" type="text" placeholder="Enter your Student ID" autocomplete="off" required></label><label class="field">Email address<input id="loginEmail" type="email" placeholder="Enter your Gmail address" required></label><label class="field">Password<div class="password"><input id="loginPass" type="password" placeholder="Enter your password" required><button class="show-pass" type="button" id="showPass">Show</button></div></label><div class="form-line"><label><input type="checkbox"> Keep me signed in</label><button class="link" type="button" data-auth="forgot">Forgot password?</button></div><button class="btn primary" type="submit">Sign in <span class="arrow">↗</span></button></form>
+ <form id="signupForm" class="hidden"><label class="field">Full name<input id="newName" required maxlength="100" placeholder="Your complete name"></label><label class="field">Student ID<input id="newStudentId" required maxlength="40" placeholder="Enter your official Student ID" autocomplete="off"></label><label class="field">Student email<input id="newEmail" type="email" required placeholder="Enter your Gmail address"></label><label class="field">Password<input id="newPass" type="password" minlength="6" required placeholder="At least 6 characters"></label><button class="btn primary" type="submit">Create account <span class="arrow">↗</span></button></form>
  <form id="forgotForm" class="hidden"><label class="field">Email address<input id="resetEmail" type="email" required placeholder="Enter your Gmail address"></label><button class="btn primary" type="submit">Continue <span class="arrow">↗</span></button></form>
  <div class="auth-bottom" id="authSwitch">New to DocuFlow? <button type="button" data-auth="signup">Create an account</button></div><div class="auth-role-switch"><span>Sign in as</span><button type="button" id="studentAccess" class="active">Student</button></div><div class="admin-access-bottom"><button type="button" id="adminAccess">Administrator access <span aria-hidden="true">↗</span></button><small>For authorized school staff only</small></div><p class="disclaimer">Connected to DocuFlow cloud services</p></div></div>
 </section>
+<div class="public-about-overlay" id="publicAboutOverlay" aria-hidden="true">
+ <section class="public-about-panel" role="dialog" aria-modal="true" aria-labelledby="publicAboutTitle">
+  <button class="public-about-close" id="publicAboutClose" type="button" aria-label="Close About">×</button>
+  <span class="public-about-kicker">GET TO KNOW DOCUFLOW</span>
+  <h2 id="publicAboutTitle">Less waiting. Less paperwork. <em>More time for what matters.</em></h2>
+  <p class="public-about-lead">School requirements are part of every student's journey. But finding the right form, following up on a request, and keeping track of updates should not feel like another subject to pass. DocuFlow brings these steps into one organized online space—so the process feels clearer from the first click to the final update.</p>
+  <div class="public-about-grid">
+   <article class="public-about-card"><h3>✦ One place for your requests</h3><p>Explore the document catalog, submit the school documents you need, and keep your request details together in one convenient workspace.</p></article>
+   <article class="public-about-card"><h3>↗ Know where things stand</h3><p>Check the progress of your requests and read updates in your account, instead of wondering what happens after you submit.</p></article>
+   <article class="public-about-card"><h3>▤ A clearer student experience</h3><p>Your student account keeps your name and Student ID connected to your requests, helping the school team identify and process them accurately.</p></article>
+   <article class="public-about-card"><h3>◎ Better communication</h3><p>Use the student messaging feature to contact the administrator about your document concerns and keep the conversation in one place.</p></article>
+  </div>
+  <p class="public-about-footer"><strong>Our goal:</strong> make school document requests feel simple, organized, and easier to follow—for students and authorized school staff. Welcome to DocuFlow, your school document portal.</p>
+ </section>
+</div>
 <section class="portal hidden" id="portalView"><aside class="sidebar" id="sidebar"><div class="brand"><svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="brandVec" x1="8" y1="7" x2="56" y2="58"><stop stop-color="#AFC5FF"/><stop offset="1" stop-color="#43D8F0"/></linearGradient></defs><path d="M13 7H35C49 7 57 16 57 31V54H13V7Z" fill="none" stroke="url(#brandVec)" stroke-width="5" stroke-linejoin="round"/><path d="M23 19H37L44 26V44H23V19Z" fill="#14264A" stroke="#AFC5FF" stroke-width="2.5"/><path d="M37 19V26H44M28 31H39M28 36H39" stroke="#57DDF0" stroke-width="2.5" stroke-linecap="round"/><path d="M8 45C17 57 38 57 51 43" fill="none" stroke="#43D8F0" stroke-width="3" stroke-linecap="round"/></svg><span>DocuFlow<small>DOCUMENT PORTAL</small></span></div><div class="nav-caption">WORKSPACE</div><nav class="nav" id="nav"></nav><div class="side-bottom"><div class="tip"><b>✦ Need a hand?</b><p>Keep your request reference number handy when contacting the Registrar's Office.</p></div><div class="user-row"><span class="avatar" id="sideAvatar">AS</span><span><b id="sideName">Alex Student</b><small id="sideRole">Student account</small></span></div><button class="logout" id="logout">↪ &nbsp; Log out</button></div></aside><main class="main"><header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">Workspace &nbsp; / &nbsp; <b id="crumb">Overview</b></div><div class="top-right"><span class="date" id="dateText"></span><span class="avatar" id="topAvatar">AS</span></div></header><div class="page" id="page"></div></main></section>
 </div>
 <div class="modal-bg hidden" id="modalBg"><div class="modal"><div class="modal-symbol">✦</div><h3 id="modalTitle">Confirm log out?</h3><p id="modalText">Are you sure you want to log out of DocuFlow?</p><div class="modal-actions"><button class="btn secondary" id="modalCancel">Cancel</button><button class="btn primary" id="modalOk" style="width:auto">Yes, log out</button></div></div></div><div class="toast-wrap" id="toasts"></div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const publicAboutOverlay = document.querySelector("#publicAboutOverlay");
+const closePublicAbout = () => {
+  publicAboutOverlay.classList.remove("open");
+  publicAboutOverlay.setAttribute("aria-hidden","true");
+  document.querySelector("#publicAboutOpen")?.focus();
+};
+const openPublicAbout = () => {
+  publicAboutOverlay.classList.add("open");
+  publicAboutOverlay.setAttribute("aria-hidden","false");
+  document.querySelector("#publicAboutClose")?.focus();
+};
+document.querySelector("#publicAboutOpen")?.addEventListener("click",openPublicAbout);
+document.querySelector("#mobilePublicAboutOpen")?.addEventListener("click",openPublicAbout);
+document.querySelector("#publicAboutClose")?.addEventListener("click",closePublicAbout);
+publicAboutOverlay?.addEventListener("click",event=>{
+  if(event.target===publicAboutOverlay) closePublicAbout();
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape" && publicAboutOverlay?.classList.contains("open")) closePublicAbout();
+});
 const docs=[
 ['Enrollment','Certificate of Enrollment (COE)','Proof of current enrollment','▤'],['Enrollment','Certificate of Registration (COR)','Official registration record','▤'],
 ['Academic','Transcript of Records (TOR)','Academic record of grades and units','▧'],['Academic','Certificate of Grades (COG)','Certification of grades received','▧'],['Academic','Certificate of Units Earned','Summary of earned academic units','▧'],['Academic','Certificate of Academic Standing','Academic standing certification','▧'],
@@ -156,7 +217,7 @@ function initials(name){return name.split(' ').map(x=>x[0]).slice(0,2).join('').
 function authMode(mode){['loginForm','signupForm','forgotForm'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==mode+'Form'));let heads={login:['STUDENT PORTAL','Welcome back.','Sign in to access your document workspace.'],signup:['GET STARTED','Create your account.','Create a student demo account. It will remain saved in this browser.'],forgot:['ACCOUNT RECOVERY','Reset your password.','Enter your email to simulate a reset request.']};$('#authHead').innerHTML=`<span class="eyebrow">${heads[mode][0]}</span><h3>${heads[mode][1]}</h3><p class="sub">${heads[mode][2]}</p>`;$('#authSwitch').innerHTML=mode==='login'?'New to DocuFlow? <button type="button" data-auth="signup">Create an account</button>':`<button type="button" data-auth="login">← Back to sign in</button>`}
 document.addEventListener('click',e=>{let b=e.target.closest('[data-auth]');if(b)authMode(b.dataset.auth);let n=e.target.closest('[data-go]');if(n)go(n.dataset.go)});
 $('#showPass').onclick=()=>{let i=$('#loginPass');i.type=i.type==='password'?'text':'password';$('#showPass').textContent=i.type==='password'?'Show':'Hide'};
-function enter(name,email,r){user={name,email};role=r;active='dashboard';$('#authView').classList.add('hidden');$('#portalView').classList.remove('hidden');$('#sideName').textContent=name;$('#sideRole').textContent=r==='admin'?'Administrator':'Student account';$('#sideAvatar').textContent=initials(name);$('#topAvatar').textContent=initials(name);$('#dateText').textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});renderNav();renderPage()}
+function enter(name,email,r,id=''){user={name,email,studentId:id||''};role=r;active='dashboard';$('#authView').classList.add('hidden');$('#portalView').classList.remove('hidden');$('#sideName').textContent=name;$('#sideRole').textContent=r==='admin'?'Administrator':'Student account';$('#sideAvatar').textContent=initials(name);$('#topAvatar').textContent=initials(name);$('#dateText').textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});renderNav();renderPage()}
 $('#loginForm').onsubmit=e=>{
  e.preventDefault();
  const em=$('#loginEmail').value.trim().toLowerCase(),pw=$('#loginPass').value;
@@ -184,7 +245,7 @@ function go(id){active=id;$('#sidebar').classList.remove('open');renderNav();ren
 function head(k,t,d,action=''){return `<div class="page-head"><div><div class="kicker">${k}</div><h1>${t}</h1><p>${d}</p></div>${action}</div>`}
 function stat(label,value,icon,note){return `<div class="stat"><div class="stat-label">${label}<span class="stat-icon">${icon}</span></div><strong>${value}</strong><small>${note}</small></div>`}
 function badge(s){return `<span class="pill ${s.toLowerCase()}">${s}</span>`}
-function tableRows(rows,admin=false){return rows.map(r=>`<tr><td class="ref">${r.ref}</td>${admin?`<td>${r.student}</td>`:''}<td>${r.doc}</td><td>${r.date}</td><td>${badge(r.status)}</td><td><button class="action-link" data-detail="${r.ref}">Details ↗</button></td></tr>`).join('')}
+function tableRows(rows,admin=false){return rows.map(r=>`<tr><td class="ref">${r.ref}</td>${admin?`<td>${dfEsc(r.fullName||r.student||'')}<br><small style="color:var(--muted)">ID: ${dfEsc(r.studentId||'Not recorded')}</small></td>`:''}<td>${dfEsc(r.doc)}</td><td>${dfEsc(r.date)}</td><td>${badge(r.status)}</td><td><button class="action-link" data-detail="${dfEsc(r.ref)}">Details ↗</button></td></tr>`).join('')}
 function tablePanel(title,desc,rows,admin=false,link=''){return `<section class="panel"><div class="panel-head"><div><h3>${title}</h3><p>${desc}</p></div>${link?`<button class="link" data-go="${link}">View all ↗</button>`:''}</div><div class="table-scroll"><table><thead><tr><th>REFERENCE</th>${admin?'<th>STUDENT</th>':''}<th>DOCUMENT</th><th>DATE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody>${rows||''}</tbody></table></div></section>`}
 function dashboard(){let mine=role==='admin'?requests:requests.filter(r=>(r.studentEmail||'').toLowerCase()===user.email.toLowerCase() || (!r.studentEmail&&r.student===user.name));let pending=mine.filter(r=>r.status==='Pending').length,processing=mine.filter(r=>r.status==='Processing').length,completed=mine.filter(r=>r.status==='Completed').length;let counts=role==='admin'?`<div class="stats">${stat('Registered students',students.length,'♙','Demo student accounts')}${stat('Total requests',requests.length,'▦','All submitted requests')}${stat('Pending',pending,'◷','Awaiting review')}${stat('Completed',completed,'✓','Marked completed')}</div>`:`<div class="stats">${stat('Total requests',mine.length,'▦','Your submitted requests')}${stat('Pending',pending,'◷','Awaiting review')}${stat('Processing',processing,'↻','Being prepared')}${stat('Completed',completed,'✓','Ready for release')}</div>`;let rows=tableRows(mine.slice(0,5),role==='admin');return head(role==='admin'?'ADMINISTRATION':'STUDENT WORKSPACE',role==='admin'?'Administrator overview':`Hello, ${user.name.split(' ')[0]}.`,role==='admin'?'Here is the current activity across the document portal.':'Your academic document requests, all in one place.',role==='student'?'<button class="btn primary" data-go="new">＋ New request</button>':'')+counts+`<div class="grid-main">${tablePanel('Recent requests','Latest activity in the portal',rows,role==='admin',role==='admin'?'manage':'requests')}<section class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p>Jump into your workspace</p></div></div><div class="panel-body"><div class="quick-grid">${(role==='admin'?[['▦','Review requests','manage'],['♙','View students','students'],['▤','Document catalog','catalog'],['◎','Profile settings','profile']]:[['▤','Browse documents','catalog'],['＋','Request a document','new'],['◷','Track a request','requests'],['◎','My profile','profile']]).map(x=>`<button class="quick" data-go="${x[2]}"><span>${x[0]}</span><b>${x[1]}</b><small>Open workspace ↗</small></button>`).join('')}</div></div></section></div>`}
 function catalogPage(){return head('DOCUMENT SERVICES','Document catalog','Browse the documents available through the Registrar’s Office.')+`<div class="catalog-grid">${docs.map((d,i)=>`<article class="doc-card"><div class="doc-icon">${d[3]}</div><div class="kicker">${d[0]}</div><h3>${d[1]}</h3><p>${d[2]}</p><div class="doc-meta"><small>Registrar service</small><button class="outline" data-request="${i}">Request ↗</button></div></article>`).join('')}</div>`}
@@ -455,6 +516,126 @@ renderPage=function(){
  dfThreadRenderPage();
 };
 
+
+/* Student ID, About page, and live Firebase student directory */
+const dfBaseNavRender = renderNav;
+const dfBasePageRender = renderPage;
+
+renderNav = function(){
+  let items = role === 'admin'
+    ? [['dashboard','⌂','Overview'],['manage','▦','Manage requests'],['inbox','✉','Student messages'],['students','♙','Students'],['catalog','▤','Document catalog'],['profile','◎','My profile']]
+    : [['dashboard','⌂','Overview'],['catalog','▤','Document catalog'],['new','＋','New request'],['requests','◷','My requests'],['contact','✉','Contact admin'],['profile','◎','My profile']];
+  $('#nav').innerHTML = items.map(([id,ico,label]) => `<button class="${active===id?'active':''}" data-go="${id}"><span class="nav-ico">${ico}</span>${label}</button>`).join('');
+};
+
+const dfBaseGo = go;
+go = function(id){
+  if(id === 'about'){ active='about'; $('#sidebar').classList.remove('open'); renderNav(); renderPage(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  dfBaseGo(id);
+};
+
+renderPage = function(){
+  if(active === 'about'){
+    $('#page').innerHTML = head('ABOUT DOCUFLOW','Your School Documents, Simplified','A simple portal for student document requests and Registrar communication.') +
+      `<div class="about-grid">
+        <article class="about-card"><h3>What is DocuFlow?</h3><p>DocuFlow is a school document portal where students can create an account, request school documents, and track request updates in one place.</p></article>
+        <article class="about-card"><h3>For Students</h3><p>Use your registered Student ID and email to sign in. Submit document requests and make sure your name and Student ID are correct.</p></article>
+        <article class="about-card"><h3>For Administrators</h3><p>Authorized school staff can review student requests, check the Student Directory, and respond to student messages.</p></article>
+        <article class="about-card"><h3>Need assistance?</h3><p>Use the Contact Admin page in your student workspace for questions about your requests.</p></article>
+      </div>` + `<footer class="page-footer"><span>© 2026 DocuFlow</span><span>School Document Portal</span></footer>`;
+    $('#crumb').textContent='About';
+    return;
+  }
+  dfBasePageRender();
+};
+
+/* Ensure student identity appears in the request form and profile. */
+const dfBaseNewRequest = newRequest;
+newRequest = function(index=0){
+  const base = dfBaseNewRequest(index);
+  return base.replace(
+    '<div class="panel-body"><form id="requestForm" class="form-grid">',
+    `<div class="panel-body"><div class="form-grid"><label class="field">Student full name<input value="${dfEsc(user?.name||'')}" readonly></label><label class="field">Student ID<input value="${dfEsc(user?.studentId||'')}" readonly></label></div><form id="requestForm" class="form-grid">`
+  );
+};
+
+const dfBaseProfilePage = profilePage;
+profilePage = function(){
+  if(role === 'student'){
+    return head('ACCOUNT','My profile','Your registered student account information.')+
+      `<div class="profile-box"><section class="panel profile-summary"><div class="avatar">${initials(user.name)}</div><h3>${dfEsc(user.name)}</h3><p>Student account</p><p><b>Student ID:</b> ${dfEsc(user.studentId||'Not available')}</p></section>
+      <section class="panel"><div class="panel-head"><h3>Personal information</h3></div><div class="panel-body">
+      <label class="field">Full name<input value="${dfEsc(user.name)}" readonly></label>
+      <label class="field">Student ID<input value="${dfEsc(user.studentId||'')}" readonly></label>
+      <label class="field">Email address<input value="${dfEsc(user.email)}" readonly></label>
+      <label class="field">Account role<input value="Student" readonly></label></div></section></div>`;
+  }
+  return dfBaseProfilePage();
+};
+
+/* Include full student identity in every new request record. */
+const dfPreviousSubmitRequest = submitRequest;
+submitRequest = function(e){
+  if(role !== 'student'){ e.preventDefault(); toast('Administrator accounts cannot submit document requests.','bad'); return; }
+  e.preventDefault();
+  const d = docs[Number($('#docType').value)];
+  const r = {
+    ref:'DF-2026-'+Date.now()+'-'+Math.floor(Math.random()*1000),
+    ownerUid:window.dfFirestore?.uid||'',
+    student:user.name,
+    fullName:user.name,
+    studentId:user.studentId||'',
+    studentEmail:user.email,
+    doc:d[1],
+    date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),
+    status:'Pending',
+    purpose:$('#purpose').value,
+    copies:Number($('#copies').value),
+    notes:$('#notes').value.trim(),
+    conversation:[]
+  };
+  requests.unshift(r);
+  saveDfRequests();
+  toast('Request submitted. Your name and Student ID are included. Reference: '+r.ref);
+  go('requests');
+};
+
+/* Add Student ID to admin request details, without changing the existing workflow. */
+const dfOldOpenThread = dfOpenRequestThread;
+dfOpenRequestThread = function(ref){
+  const r = requests.find(x=>x.ref===ref);
+  if(!r){ return dfOldOpenThread(ref); }
+  const result = dfOldOpenThread(ref);
+  const details = document.querySelector('#dfRequestThreadModal .message-card p');
+  if(details && role === 'admin'){
+    details.innerHTML = `<b>Full name:</b> ${dfEsc(r.fullName||r.student||'')}<br><b>Student ID:</b> ${dfEsc(r.studentId||'Not recorded on older request')}<br>` + details.innerHTML;
+  }
+  return result;
+};
+
+/* Admin directory is populated from Firestore, not demo sample accounts. */
+window.dfSetStudentsFromCloud = function(rows){
+  students = Array.isArray(rows) ? rows : [];
+  if(user && role==='admin' && active==='students') renderPage();
+};
+const dfOriginalStudentsPage = studentsPage;
+studentsPage = function(){
+  const rows = (students||[]).slice().sort((a,b)=>(a.fullName||a.name||'').localeCompare(b.fullName||b.name||''));
+  return head('ADMINISTRATION','Student directory','Registered student accounts from Firebase. Search by name, Student ID, or email.') +
+    `<div class="filter-row"><input class="directory-search" id="studentDirectorySearch" type="search" placeholder="⌕  Search name, Student ID, or email…" autocomplete="off"><span id="studentDirectoryCount" style="color:var(--muted);font-size:10px">${rows.length} student(s)</span></div>
+    <section class="panel"><div class="table-scroll"><table><thead><tr><th>FULL NAME</th><th>STUDENT ID</th><th>EMAIL</th><th>ACCOUNT TYPE</th></tr></thead>
+    <tbody id="studentDirectoryRows">${rows.map(s=>`<tr><td class="ref">${dfEsc(s.fullName||s.name||'')}</td><td>${dfEsc(s.studentId||'')}</td><td>${dfEsc(s.email||'')}</td><td>Student</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No registered student accounts found.</td></tr>'}</tbody></table></div></section>`;
+};
+document.addEventListener('input',e=>{
+  if(e.target?.id!=='studentDirectorySearch') return;
+  const q=e.target.value.trim().toLowerCase();
+  const list=(students||[]).filter(s=>[s.fullName,s.name,s.studentId,s.email].join(' ').toLowerCase().includes(q));
+  const body=$('#studentDirectoryRows');
+  if(!body)return;
+  body.innerHTML=list.map(s=>`<tr><td class="ref">${dfEsc(s.fullName||s.name||'')}</td><td>${dfEsc(s.studentId||'')}</td><td>${dfEsc(s.email||'')}</td><td>Student</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No matching students found.</td></tr>';
+  $('#studentDirectoryCount').textContent=`${list.length} student(s)`;
+});
+
 </script>
 
 <script type="module">
@@ -482,11 +663,15 @@ const db = getFirestore(app);
 let adminSignInRequested = false;
 let stopRequestListener = null;
 let stopMessageListener = null;
+let stopStudentListener = null;
 let activeUid = null;
+let registrationInProgress = false;
+let manualAuthInProgress = false;
 
 function startDocuFlowCloudSync(firebaseUser, isAdmin) {
   if (stopRequestListener) stopRequestListener();
   if (stopMessageListener) stopMessageListener();
+  if (stopStudentListener) stopStudentListener();
   const uid = firebaseUser.uid;
   activeUid = uid;
 
@@ -541,6 +726,13 @@ function startDocuFlowCloudSync(firebaseUser, isAdmin) {
     const rows = snapshot.docs.filter(item => item.data().setup !== 'initialized').map(item => ({ ...item.data(), id: item.id }));
     window.dfSetMessagesFromCloud?.(rows);
   }, error => toast('Firestore messages: ' + error.message, 'bad'));
+
+  if (isAdmin) {
+    stopStudentListener = onSnapshot(collection(db, 'students'), snapshot => {
+      const rows = snapshot.docs.map(item => ({ ...item.data(), uid: item.id }));
+      window.dfSetStudentsFromCloud?.(rows);
+    }, error => toast('Firestore student directory: ' + error.message, 'bad'));
+  }
 }
 
 async function isAuthorizedAdmin(firebaseUser) {
@@ -572,9 +764,23 @@ async function enterFirebaseUser(firebaseUser) {
     await signOut(auth);
     throw new Error("This account is not registered for administrator access.");
   }
-  const displayName = firebaseUser.displayName || (isAdmin ? "DocuFlow Administrator" : "Student");
+
+  let profile = null;
+  if (!isAdmin) {
+    const profileSnap = await getDoc(doc(db, "students", firebaseUser.uid));
+    if (!profileSnap.exists()) {
+      await signOut(auth);
+      throw new Error("Student profile not found. Please contact the administrator or register again.");
+    }
+    profile = profileSnap.data();
+  }
+
+  const displayName = isAdmin
+    ? (firebaseUser.displayName || "DocuFlow Administrator")
+    : (profile.fullName || firebaseUser.displayName || "Student");
+
   startDocuFlowCloudSync(firebaseUser, isAdmin);
-  enter(displayName, firebaseUser.email, isAdmin ? "admin" : "student");
+  enter(displayName, firebaseUser.email, isAdmin ? "admin" : "student", profile?.studentId || "");
   const notice = document.querySelector(".disclaimer");
   if (notice) notice.textContent = "Connected to Firebase Authentication and Firestore";
   adminSignInRequested = false;
@@ -584,28 +790,69 @@ document.querySelector("#loginForm").onsubmit = async (event) => {
   event.preventDefault();
   const email = document.querySelector("#loginEmail").value.trim().toLowerCase();
   const password = document.querySelector("#loginPass").value;
+  const enteredStudentId = document.querySelector("#loginStudentId").value.trim();
+  manualAuthInProgress = true;
   try {
     const result = await signInWithEmailAndPassword(auth, email, password);
+    const isAdmin = await isAuthorizedAdmin(result.user);
+    if (!isAdmin) {
+      const profileRef = doc(db, "students", result.user.uid);
+      const profileSnap = await getDoc(profileRef);
+      if (!profileSnap.exists()) {
+        if (!enteredStudentId) {
+          await signOut(auth);
+          throw new Error("Please enter your Student ID.");
+        }
+        await setDoc(profileRef, {
+          uid: result.user.uid,
+          fullName: result.user.displayName || email.split("@")[0],
+          studentId: enteredStudentId,
+          email: result.user.email,
+          createdAt: serverTimestamp()
+        });
+      } else {
+        const savedId = String(profileSnap.data()?.studentId || "").trim().toLowerCase();
+        if (!enteredStudentId || savedId !== enteredStudentId.toLowerCase()) {
+          await signOut(auth);
+          throw new Error("Student ID does not match this account. Please check your ID and try again.");
+        }
+      }
+    }
     await enterFirebaseUser(result.user);
   } catch (error) {
     adminSignInRequested = false;
     showFirebaseError(error);
+  } finally {
+    manualAuthInProgress = false;
   }
 };
 
 document.querySelector("#signupForm").onsubmit = async (event) => {
   event.preventDefault();
   const name = document.querySelector("#newName").value.trim();
+  const studentId = document.querySelector("#newStudentId").value.trim();
   const email = document.querySelector("#newEmail").value.trim().toLowerCase();
   const password = document.querySelector("#newPass").value;
-  if (!name || !email || password.length < 6) return;
+  if (!name || !studentId || !email || password.length < 6) return;
+  registrationInProgress = true;
   try {
     const result = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(result.user, { displayName: name });
+    await setDoc(doc(db, "students", result.user.uid), {
+      uid: result.user.uid,
+      fullName: name,
+      studentId,
+      email,
+      createdAt: serverTimestamp()
+    });
     document.querySelector("#signupForm").reset();
+    registrationInProgress = false;
     await enterFirebaseUser(result.user);
-    toast("Your account has been created successfully.");
-  } catch (error) { showFirebaseError(error); }
+    toast("Your student account has been created successfully.");
+  } catch (error) {
+    registrationInProgress = false;
+    showFirebaseError(error);
+  }
 };
 
 document.querySelector("#forgotForm").onsubmit = async (event) => {
@@ -625,6 +872,9 @@ document.querySelector("#studentAccess").onclick = () => {
   document.querySelector("#loginEmail").value = "";
   document.querySelector("#loginPass").value = "";
   document.querySelector("#loginEmail").placeholder = "Enter your Gmail address";
+  document.querySelector("#loginStudentId").required = true;
+  document.querySelector("#loginStudentId").closest(".field").classList.remove("hidden");
+  document.querySelector("#authSwitch").classList.remove("hidden");
   document.querySelector("#studentAccess").classList.add("active");
   document.querySelector("#adminAccess").classList.remove("active");
   document.querySelector("#authHead .eyebrow").textContent = "STUDENT PORTAL";
@@ -637,6 +887,9 @@ document.querySelector("#adminAccess").onclick = () => {
   document.querySelector("#loginEmail").value = "";
   document.querySelector("#loginPass").value = "";
   document.querySelector("#loginEmail").placeholder = "Enter administrator email address";
+  document.querySelector("#loginStudentId").required = false;
+  document.querySelector("#loginStudentId").closest(".field").classList.add("hidden");
+  document.querySelector("#authSwitch").classList.add("hidden");
   document.querySelector("#studentAccess").classList.remove("active");
   document.querySelector("#adminAccess").classList.add("active");
   document.querySelector("#authHead .eyebrow").textContent = "ADMINISTRATOR PORTAL";
@@ -648,7 +901,8 @@ document.querySelector("#logout").onclick = () => {
     try {
       if (stopRequestListener) stopRequestListener();
       if (stopMessageListener) stopMessageListener();
-      stopRequestListener = stopMessageListener = null;
+      if (stopStudentListener) stopStudentListener();
+      stopRequestListener = stopMessageListener = stopStudentListener = null;
       window.dfFirestore = null;
       activeUid = null;
       await signOut(auth);
@@ -667,7 +921,7 @@ document.querySelector("#logout").onclick = () => {
 };
 
 onAuthStateChanged(auth, async (firebaseUser) => {
-  if (!firebaseUser || activeUid === firebaseUser.uid) return;
+  if (registrationInProgress || manualAuthInProgress || !firebaseUser || activeUid === firebaseUser.uid) return;
   try {
     await enterFirebaseUser(firebaseUser);
   } catch (error) {
